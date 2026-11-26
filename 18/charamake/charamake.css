@@ -1,0 +1,1308 @@
+/* healthy charamaker — scoped app styles (Phase 0 layout + game UI port) */
+
+body.charamake-page #wrapper {
+  overflow-y: auto;
+}
+
+body.charamake-page #main {
+  width: min(96vw, 680px);
+  max-width: 680px;
+}
+
+body.charamake-page #galleryspace h1.title {
+  padding-top: 0;
+  scale: 1 1;
+  margin-bottom: 0.5rem;
+}
+
+body.charamake-page .charamake-lead {
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: light-dark(#444, #bbb);
+}
+
+body.charamake-page .charamake-changelog {
+  margin: 1.5rem 0 0;
+  font-size: 0.68rem;
+  line-height: 1.6;
+  color: light-dark(#666, #999);
+
+  & summary {
+    cursor: pointer;
+    width: fit-content;
+    letter-spacing: 0.08em;
+    list-style: none;
+
+    &::marker {
+      content: "";
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  & ul {
+    margin: 0.5rem 0 0;
+    padding: 0 0 0 0.9rem;
+    list-style: none;
+    border-left: 1px solid light-dark(#ddd, #444);
+  }
+
+  & li {
+    margin: 0;
+    padding: 0;
+  }
+
+  & time {
+    margin-right: 1em;
+    font-variant-numeric: tabular-nums;
+    color: light-dark(#999, #777);
+  }
+}
+
+body.charamake-page .charamake-feedback {
+  margin: 1rem 0 0;
+  font-size: 0.62rem;
+  line-height: 1.55;
+  color: light-dark(#888, #777);
+
+  &::before {
+    content: "♥";
+  }
+}
+
+body.charamake-page .charamake-license {
+  margin: 0.65rem 0 0;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-align: right;
+  color: light-dark(#999, #777);
+}
+
+body.charamake-page .charamake-feedback a,
+body.charamake-page .charamake-license a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted currentcolor;
+
+  &::after {
+    content: "";
+    background-image: none !important;
+    margin: 0 !important;
+    width: 0 !important;
+  }
+}
+
+body.charamake-page .charamake-feedback a:hover,
+body.charamake-page .charamake-license a:hover {
+  background-color: transparent;
+}
+
+body.charamake-page {
+  --cm-bg-panel: light-dark(#f4f4f4, #1e1e1e);
+  --cm-bg-canvas: light-dark(#fff, #282828);
+  --cm-fg: light-dark(#111, #eaeaea);
+  --cm-muted: #888;
+  --cm-accent: light-dark(#111, #eaeaea);
+  --cm-accent-on: light-dark(#fff, #111);
+  --cm-select-bg: light-dark(#111, #f4f4f4);
+  --cm-select-fg: light-dark(#fff, #111);
+  --cm-select-border: light-dark(#111, #eaeaea);
+  --cm-panel-border: light-dark(#ddd, #555);
+  --cm-font: saitamaar, PikoA, "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --cm-workspace-max-h: min(28rem, 52vh);
+  /* 800×900 プレビューの表示上限（出力解像度は game.js のまま） */
+  --cm-canvas-max-w: min(100%, 21.5rem);
+  --cm-canvas-max-h: min(23.75rem, 38vh);
+  /* 依存フィード: 最大3行分を常に確保 */
+  --cm-dependency-feed-h: 4rem;
+  --cm-duration-interaction: 0.1s;
+  --cm-ease-interaction: linear(0, 0.45, 0.48, 0.52, 0.55, 1);
+  --cm-transition-interaction:
+    color var(--cm-duration-interaction) var(--cm-ease-interaction),
+    background-color var(--cm-duration-interaction) var(--cm-ease-interaction),
+    border-color var(--cm-duration-interaction) var(--cm-ease-interaction),
+    opacity var(--cm-duration-interaction) var(--cm-ease-interaction);
+}
+
+.charamake-hidden {
+  display: none !important;
+}
+
+#charamake-app,
+#charamake-app *,
+#charamake-app *::before,
+#charamake-app *::after {
+  box-sizing: border-box;
+}
+
+#charamake-app {
+  font-family: var(--cm-font);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--cm-fg);
+  margin-top: 0.5rem;
+  border: 1px solid var(--cm-panel-border);
+  border-radius: 4px;
+  background: var(--cm-bg-panel);
+  overflow: hidden;
+}
+
+/* 白黒が反転する操作だけトランジション */
+#charamake-app :where(
+  #exportPngBtn,
+  #randomAllBtn,
+  .category-item,
+  .part-item,
+  .side-btn,
+  .color-preset-btn,
+  .multi-toggle-btn
+) {
+  transition: var(--cm-transition-interaction);
+}
+
+#charamake-app img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+#charamake-app .charamake-panel-heading,
+#charamake-app h3,
+#charamake-app h4 {
+  padding-top: 0;
+  scale: 1 1;
+}
+
+/* Toolbar */
+#charamake-app .charamake-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border-bottom: 1px solid var(--cm-panel-border);
+  background: light-dark(var(--cm-bg-panel), #252525);
+}
+
+#charamake-app .charamake-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  width: 100%;
+}
+
+#charamake-app .charamake-toolbar-file-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  margin-left: auto;
+}
+
+#charamake-app .secret-unlock-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-right: 0.25rem;
+}
+
+#charamake-app .secret-password-input {
+  width: 7.5rem;
+  padding: 0.3rem 0.45rem;
+  font-family: var(--cm-font);
+  font-size: 0.72rem;
+  color: var(--cm-fg);
+  background: light-dark(#fff, #333);
+  border: 1px solid var(--cm-panel-border);
+  border-radius: 3px;
+}
+
+#charamake-app .secret-message {
+  font-size: 0.68rem;
+  color: var(--cm-muted);
+  min-width: 3rem;
+}
+
+#charamake-app .secret-message.ok {
+  color: light-dark(#1e7e4a, #8f8);
+}
+
+#charamake-app .secret-message.err {
+  color: light-dark(#c0392b, #f88);
+}
+
+/* Buttons */
+#charamake-app .btn {
+  font-family: var(--cm-font);
+  padding: 0.3rem 0.55rem;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  color: var(--cm-fg);
+  background: light-dark(#fff, #333);
+  border: 1px solid var(--cm-panel-border);
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#charamake-app .btn:hover:not(:disabled) {
+  border-color: light-dark(#111, #bbb);
+  color: var(--cm-fg);
+  background: light-dark(#fff, #333);
+}
+
+#charamake-app .btn-primary.active,
+#charamake-app .btn-primary {
+  background: var(--cm-accent);
+  border-color: var(--cm-accent);
+  color: var(--cm-accent-on);
+}
+
+#charamake-app .btn-primary:hover {
+  filter: brightness(1.05);
+  color: var(--cm-accent-on);
+  border-color: var(--cm-accent);
+}
+
+#charamake-app #loadCharacterBtn,
+#charamake-app #saveCharacterBtn,
+#charamake-app #submitSecretBtn,
+#charamake-app #resetInitialBtn,
+#charamake-app #undoBtn,
+#charamake-app #redoBtn {
+  background: #fff;
+  border: 1px solid #000;
+  color: #000;
+}
+
+#charamake-app #loadCharacterBtn:hover,
+#charamake-app #saveCharacterBtn:hover,
+#charamake-app #submitSecretBtn:hover,
+#charamake-app #resetInitialBtn:hover:not(:disabled),
+#charamake-app #undoBtn:hover:not(:disabled),
+#charamake-app #redoBtn:hover:not(:disabled) {
+  background: #fff;
+  border-color: #000;
+  color: #000;
+}
+
+#charamake-app #undoBtn:disabled,
+#charamake-app #undoBtn:disabled:hover,
+#charamake-app #redoBtn:disabled,
+#charamake-app #redoBtn:disabled:hover {
+  background: #fff;
+  border-color: #000;
+  color: #000;
+  opacity: 0.45;
+}
+
+#charamake-app #exportPngBtn,
+#charamake-app #randomAllBtn {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+
+#charamake-app #exportPngBtn:hover,
+#charamake-app #randomAllBtn:hover:not(:disabled) {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
+}
+
+#charamake-app #randomAllBtn:disabled,
+#charamake-app #randomAllBtn:disabled:hover {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+  opacity: 0.45;
+}
+
+#charamake-app .btn-small {
+  padding: 0.25rem 0.45rem;
+  font-size: 0.68rem;
+}
+
+/* Layout: stage + workspace */
+#charamake-app .charamake-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+#charamake-app .charamake-stage {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--cm-panel-border);
+  background: var(--cm-bg-canvas);
+}
+
+#charamake-app .charamake-panel-heading {
+  font-size: 0.72rem;
+  font-weight: normal;
+  margin-bottom: 0.5rem;
+  color: var(--cm-fg);
+}
+
+#charamake-app .preview-canvas-wrapper {
+  background: light-dark(#eee, #333);
+  border: 1px solid light-dark(#555, #666);
+  padding: 0.45rem;
+  text-align: center;
+  max-width: calc(var(--cm-canvas-max-w) + 1rem);
+  margin: 0 auto;
+}
+
+#charamake-app .preview-canvas-wrapper.preview-compose-busy #previewCanvas {
+  opacity: 0.82;
+  transition: opacity var(--cm-duration-interaction) var(--cm-ease-interaction);
+}
+
+#charamake-app #previewCanvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: var(--cm-canvas-max-w);
+  max-height: var(--cm-canvas-max-h);
+  margin: 0 auto;
+  background:
+    repeating-conic-gradient(light-dark(#ddd, #444) 0% 25%, light-dark(#fff, #333) 0% 50%) 50% / 16px 16px;
+}
+
+#charamake-app .dependency-feed {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--cm-dependency-feed-h);
+  min-height: var(--cm-dependency-feed-h);
+  max-height: var(--cm-dependency-feed-h);
+  margin: 0;
+  padding: 0.4rem 0.65rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: light-dark(rgb(0 0 0 / 35%), rgb(255 255 255 / 35%)) transparent;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  border-top: 1px solid var(--cm-panel-border);
+  background: light-dark(#fafafa, #2a2a2a);
+}
+
+#charamake-app .dependency-feed::-webkit-scrollbar {
+  width: 2px;
+}
+
+#charamake-app .dependency-feed::-webkit-scrollbar-thumb {
+  background: light-dark(rgb(0 0 0 / 35%), rgb(255 255 255 / 40%));
+}
+
+#charamake-app .dependency-feed-line--unlock,
+#charamake-app .dependency-feed-line--show {
+  color: var(--cm-fg);
+}
+
+#charamake-app .dependency-feed-line--hide {
+  color: var(--cm-muted);
+}
+
+#charamake-app .dependency-feed-line {
+  margin: 0;
+  padding: 0.12rem 0;
+}
+
+#charamake-app .dependency-feed-line + .dependency-feed-line {
+  border-top: 1px solid var(--cm-panel-border);
+  margin-top: 0.15rem;
+  padding-top: 0.3rem;
+}
+
+#charamake-app .charamake-workspace {
+  padding: 0;
+}
+
+#charamake-app .charamake-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+}
+
+#charamake-app .charamake-panel {
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  overflow-y: auto;
+  max-height: var(--cm-workspace-max-h);
+  scrollbar-width: thin;
+  scrollbar-color: light-dark(rgb(0 0 0 / 35%), rgb(255 255 255 / 35%)) transparent;
+}
+
+#charamake-app .charamake-panel::-webkit-scrollbar {
+  width: 2px;
+  height: 2px;
+}
+
+#charamake-app .charamake-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#charamake-app .charamake-panel::-webkit-scrollbar-thumb {
+  background: light-dark(rgb(0 0 0 / 35%), rgb(255 255 255 / 40%));
+  border-radius: 1px;
+}
+
+#charamake-app .charamake-panel::-webkit-scrollbar-thumb:hover {
+  background: light-dark(rgb(0 0 0 / 50%), rgb(255 255 255 / 55%));
+}
+
+#charamake-app .charamake-panel--categories {
+  border-right: 1px solid var(--cm-panel-border);
+}
+
+#charamake-app .category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+#charamake-app .category-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.5rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: 0.75rem;
+}
+
+#charamake-app .category-item:hover {
+  border-color: var(--cm-panel-border);
+  background: light-dark(#fff, #333);
+}
+
+#charamake-app .category-item.active {
+  background: var(--cm-select-bg);
+  border-color: var(--cm-select-border);
+  color: var(--cm-select-fg);
+}
+
+#charamake-app .category-item.unlocked-category {
+  border-left: 3px solid light-dark(#888, #777);
+  padding-left: calc(0.5rem - 3px);
+  background: light-dark(#f8f8f8, #2a2a2a);
+}
+
+#charamake-app .category-item.unlocked-category.active {
+  background: var(--cm-select-bg);
+  border-color: var(--cm-select-border);
+  color: var(--cm-select-fg);
+}
+
+#charamake-app .category-item.secret-category {
+  border-left: 3px solid light-dark(#666, #999);
+  padding-left: calc(0.5rem - 3px);
+  background: light-dark(#f4f4f4, #282828);
+}
+
+#charamake-app .category-item.secret-category.active {
+  background: var(--cm-select-bg);
+  border-color: var(--cm-select-border);
+  color: var(--cm-select-fg);
+}
+
+#charamake-app .category-item.hidden {
+  display: none;
+}
+
+/* hides で非表示中（押すと理由を表示） */
+#charamake-app .category-item.is-blocked:not(.active) .category-item-label {
+  color: var(--cm-muted);
+}
+
+#charamake-app .blocked-badge {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0 0.25rem;
+  font-size: 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  opacity: 0.8;
+}
+
+#charamake-app .category-group {
+  margin-bottom: 0.35rem;
+}
+
+#charamake-app .category-group-header {
+  width: 100%;
+  padding: 0.45rem 0.5rem;
+  cursor: pointer;
+  font-family: var(--cm-font);
+  font-weight: normal;
+  font-size: 0.75rem;
+  text-align: left;
+  color: var(--cm-fg);
+  background: light-dark(#e8e8e8, #333);
+  border: 1px solid var(--cm-panel-border);
+  border-radius: 3px;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+#charamake-app .category-group-header:hover {
+  border-color: light-dark(#111, #bbb);
+  color: var(--cm-fg);
+}
+
+#charamake-app .category-group-header .group-toggle {
+  display: inline-block;
+  font-size: 0.85rem;
+  line-height: 1;
+  width: 0.75rem;
+  flex-shrink: 0;
+  transform: rotate(0deg);
+  transition: transform 0.22s ease;
+}
+
+#charamake-app .category-group--open .category-group-header .group-toggle {
+  transform: rotate(90deg);
+}
+
+#charamake-app .category-group-name {
+  flex: 1;
+  min-width: 0;
+}
+
+#charamake-app .category-group-content {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.22s ease;
+  margin-top: 0.2rem;
+}
+
+#charamake-app .category-group-content--collapsed {
+  grid-template-rows: 0fr;
+}
+
+#charamake-app .category-group-content-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+#charamake-app .category-group-content .grouped-item {
+  padding-left: 1rem;
+  font-size: 0.72rem;
+}
+
+#charamake-app .control-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+#charamake-app .parts-selector-area h3,
+#charamake-app .color-settings-area h3,
+#charamake-app .part-settings-panel h3 {
+  font-size: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+#charamake-app .part-settings-heading {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+#charamake-app .part-settings-panel > .part-settings-heading:first-of-type {
+  margin-top: 0.35rem;
+}
+
+#charamake-app .modifier-categories-host {
+  margin-top: 0.5rem;
+}
+
+#charamake-app .modifier-category-block + .modifier-category-block {
+  margin-top: 0.65rem;
+}
+
+#charamake-app .modifier-category-heading {
+  margin-bottom: 0.35rem;
+}
+
+#charamake-app .modifier-parts-grid {
+  margin-top: 0.25rem;
+}
+
+#charamake-app .parts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+#charamake-app .part-item {
+  padding: 0.4rem;
+  cursor: pointer;
+  text-align: center;
+  border: 1px solid var(--cm-panel-border);
+  border-radius: 3px;
+  background: light-dark(#fff, #333);
+}
+
+#charamake-app .part-item:hover:not(.selected) {
+  border-color: light-dark(#111, #bbb);
+}
+
+#charamake-app .part-item.selected {
+  border-color: light-dark(#111, #eaeaea);
+  background: light-dark(#111, #f4f4f4);
+  color: light-dark(#fff, #111);
+}
+
+#charamake-app .part-item.secret-part {
+  border-color: light-dark(#888, #777);
+  background: light-dark(#f8f8f8, #2a2a2a);
+}
+
+#charamake-app .part-item.secret-part.selected {
+  border-color: light-dark(#111, #eaeaea);
+  background: light-dark(#111, #f4f4f4);
+  color: light-dark(#fff, #111);
+}
+
+/* hides で選べないパーツ（一覧の並びは保ったままグレーアウト） */
+#charamake-app .part-item.is-blocked {
+  cursor: not-allowed;
+  opacity: 0.4;
+  border-style: dashed;
+}
+
+#charamake-app .part-item.is-blocked:hover {
+  border-color: var(--cm-panel-border);
+}
+
+#charamake-app .part-item.is-blocked.selected,
+#charamake-app .part-item.is-blocked.selected:hover {
+  opacity: 0.6;
+  border-color: light-dark(#111, #eaeaea);
+}
+
+#charamake-app .blocked-notice {
+  grid-column: 1 / -1;
+  margin: 0 0 0.25rem;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.7rem;
+  color: var(--cm-muted);
+  border: 1px dashed var(--cm-panel-border);
+  border-radius: 3px;
+}
+
+/* 原因パーツ名（押すとそのパーツの場所へ移動） */
+#charamake-app .part-jump-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--cm-fg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+#charamake-app .part-jump-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+@keyframes cm-part-flash {
+  0%, 60% { box-shadow: 0 0 0 2px light-dark(#111, #eaeaea); }
+  100% { box-shadow: 0 0 0 2px transparent; }
+}
+
+#charamake-app .part-item.is-flash {
+  animation: cm-part-flash 1.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #charamake-app .part-item.is-flash {
+    animation: none;
+    box-shadow: 0 0 0 2px light-dark(#111, #eaeaea);
+  }
+}
+
+#charamake-app .part-name {
+  font-size: 0.72rem;
+}
+
+#charamake-app .placeholder {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--cm-muted);
+  padding: 1.5rem 0.5rem;
+  font-size: 0.72rem;
+}
+
+#charamake-app .multiple-toolbar {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--cm-panel-border);
+}
+
+#charamake-app .multi-toggle-btn,
+#charamake-app .multiple-reset-btn {
+  font-size: 0.68rem;
+}
+
+#charamake-app .multi-toggle-btn.active {
+  background: var(--cm-select-bg);
+  border-color: var(--cm-select-border);
+  color: var(--cm-select-fg);
+}
+
+#charamake-app .multi-badge {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0 0.25rem;
+  font-size: 0.6rem;
+  border-radius: 2px;
+  background: light-dark(#bbb, #555);
+  color: light-dark(#fff, #eee);
+}
+
+#charamake-app .category-item.active .multi-badge {
+  background: light-dark(rgb(255 255 255 / 0.35), rgb(0 0 0 / 0.25));
+  color: inherit;
+}
+
+/* Random bar */
+#charamake-app .random-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.6rem;
+  max-width: calc(var(--cm-canvas-max-w) + 1rem);
+  margin: 0.5rem auto 0;
+}
+
+#charamake-app .random-all-btn {
+  min-width: 6.5rem;
+  padding: 0.35rem 0.75rem;
+}
+
+#charamake-app .random-bar-history,
+#charamake-app .random-bar-locks {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+#charamake-app .random-lock-summary {
+  display: inline-grid;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0.2rem 0.45rem;
+  font-family: var(--cm-font);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  color: var(--cm-muted);
+  white-space: nowrap;
+  border: 1px dashed var(--cm-panel-border);
+  border-radius: 3px;
+  background: transparent;
+  cursor: default;
+}
+
+#charamake-app .random-lock-summary:not(:disabled) {
+  color: var(--cm-fg);
+  cursor: pointer;
+}
+
+#charamake-app .random-lock-summary:not(:disabled):hover,
+#charamake-app .random-lock-summary:not(:disabled):focus-visible {
+  border-color: var(--cm-fg);
+}
+
+#charamake-app .random-lock-summary:disabled {
+  opacity: 1;
+  border-color: var(--cm-panel-border);
+}
+
+#charamake-app .random-lock-summary-measure,
+#charamake-app .random-lock-summary-text,
+#charamake-app .random-lock-summary-action {
+  grid-area: 1 / 1;
+}
+
+#charamake-app .random-lock-summary-measure {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#charamake-app .random-lock-summary-action {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#charamake-app .random-lock-summary:not(:disabled):hover .random-lock-summary-text,
+#charamake-app .random-lock-summary:not(:disabled):focus-visible .random-lock-summary-text {
+  opacity: 0;
+}
+
+#charamake-app .random-lock-summary:not(:disabled):hover .random-lock-summary-action,
+#charamake-app .random-lock-summary:not(:disabled):focus-visible .random-lock-summary-action {
+  opacity: 1;
+}
+
+#charamake-app .btn:disabled,
+#charamake-app .btn:disabled:hover {
+  opacity: 0.45;
+  cursor: default;
+  border-color: var(--cm-panel-border);
+  color: var(--cm-fg);
+  filter: none;
+}
+
+#charamake-app .btn-primary:disabled,
+#charamake-app .btn-primary:disabled:hover {
+  border-color: var(--cm-panel-border);
+  color: var(--cm-fg);
+}
+
+/* Category random */
+#charamake-app .parts-selector-header,
+#charamake-app .modifier-category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+#charamake-app .parts-selector-header h3 {
+  margin-bottom: 0;
+}
+
+#charamake-app .modifier-category-header {
+  margin: 0.75rem 0 0.35rem;
+}
+
+#charamake-app .modifier-category-header .modifier-category-heading {
+  margin: 0;
+}
+
+#charamake-app .category-random-btn--mini {
+  padding: 0.15rem 0.4rem;
+  font-size: 0.62rem;
+}
+
+/* Lock toggle */
+#charamake-app .category-item-label {
+  flex: 1;
+  min-width: 0;
+}
+
+#charamake-app .lock-toggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: -0.2rem -0.25rem -0.2rem 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.22;
+}
+
+#charamake-app .lock-icon {
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask: url(lock.png) center / contain no-repeat;
+  -webkit-mask: url(lock.png) center / contain no-repeat;
+}
+
+#charamake-app .lock-toggle--off:hover,
+#charamake-app .lock-toggle--off:focus-visible {
+  opacity: 1;
+  border-color: var(--cm-panel-border);
+  color: inherit;
+}
+
+#charamake-app .lock-toggle--on:hover,
+#charamake-app .lock-toggle--on:focus-visible,
+#charamake-app .lock-toggle--mixed:hover,
+#charamake-app .lock-toggle--mixed:focus-visible {
+  opacity: 1;
+  border-color: var(--cm-panel-border);
+}
+
+#charamake-app .lock-toggle--on {
+  opacity: 1;
+  color: light-dark(#111, #eaeaea);
+}
+
+#charamake-app .lock-toggle--mixed {
+  opacity: 0.65;
+  color: light-dark(#111, #eaeaea);
+}
+
+@media (hover: none) {
+  #charamake-app .lock-toggle--off {
+    opacity: 0.4;
+  }
+}
+
+#charamake-app .category-group-header-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
+}
+
+#charamake-app .category-group-header-row .category-group-header {
+  flex: 1;
+  min-width: 0;
+}
+
+#charamake-app .category-group-header-row .lock-toggle {
+  width: 1.75rem;
+  height: auto;
+  margin: 0;
+  border-color: var(--cm-panel-border);
+  background: light-dark(#e8e8e8, #333);
+}
+
+#charamake-app .category-group-header-row .lock-toggle--off {
+  opacity: 1;
+  color: light-dark(#aaa, #777);
+}
+
+#charamake-app .category-group-header-row .lock-toggle--off:hover,
+#charamake-app .category-group-header-row .lock-toggle--off:focus-visible {
+  border-color: var(--cm-fg);
+  color: var(--cm-fg);
+}
+
+#charamake-app .category-group-header-row .lock-toggle--on {
+  border-color: #000;
+  color: #000;
+}
+
+#charamake-app .category-group-header-row .lock-toggle--mixed {
+  opacity: 1;
+}
+
+#charamake-app .category-item:hover .lock-toggle--off {
+  opacity: 0.6;
+}
+
+#charamake-app .category-item.active .lock-toggle--on,
+#charamake-app .category-item.active .lock-toggle--mixed {
+  color: inherit;
+}
+
+/* Feed: random / history */
+#charamake-app .dependency-feed-line--random {
+  color: var(--cm-fg);
+}
+
+#charamake-app .dependency-feed-line--history {
+  color: var(--cm-muted);
+}
+
+#charamake-app .form-group {
+  margin-bottom: 0.55rem;
+}
+
+#charamake-app .form-group label {
+  display: block;
+  font-size: 0.72rem;
+  margin-bottom: 0.2rem;
+}
+
+#charamake-app .form-group select,
+#charamake-app .form-group input[type="color"] {
+  width: 100%;
+  font-family: var(--cm-font);
+  font-size: 0.72rem;
+  padding: 0.35rem;
+  border: 1px solid var(--cm-panel-border);
+  border-radius: 3px;
+  background: light-dark(#fff, #333);
+  color: var(--cm-fg);
+}
+
+#charamake-app .form-group input[type="range"] {
+  width: 100%;
+}
+
+#charamake-app .color-preset-btn {
+  width: 100%;
+  padding: 0.45rem 0.55rem;
+  text-align: left;
+  font-family: var(--cm-font);
+  font-size: 0.72rem;
+  border: 1px solid var(--cm-panel-border);
+  border-radius: 3px;
+  background: light-dark(#fff, #333);
+  cursor: pointer;
+}
+
+#charamake-app .color-preset-btn:hover {
+  border-color: light-dark(#111, #bbb);
+  color: var(--cm-fg);
+}
+
+#charamake-app .color-preset-btn.active {
+  border-color: var(--cm-select-border);
+  background: var(--cm-select-bg);
+  color: var(--cm-select-fg);
+}
+
+#charamake-app .color-preset-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+#charamake-app .color-lock-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.45rem;
+  font-family: var(--cm-font);
+  font-size: 0.68rem;
+  color: var(--cm-muted);
+  border: 1px dashed var(--cm-panel-border);
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+}
+
+#charamake-app .color-lock-toggle:not(.is-locked):hover,
+#charamake-app .color-lock-toggle:not(.is-locked):focus-visible {
+  color: var(--cm-fg);
+  border-color: var(--cm-fg);
+}
+
+#charamake-app .color-lock-toggle.is-locked {
+  color: var(--cm-fg);
+  border-style: solid;
+  border-color: #000;
+}
+
+#charamake-app .color-lock-toggle .lock-icon {
+  flex-shrink: 0;
+}
+
+#charamake-app .color-lock-toggle-label {
+  display: grid;
+  text-align: left;
+}
+
+#charamake-app .color-lock-toggle-label-measure,
+#charamake-app .color-lock-toggle-label-text {
+  grid-area: 1 / 1;
+}
+
+#charamake-app .color-lock-toggle-label-measure {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#charamake-app .part-settings-extensions {
+  min-height: 0;
+  margin-bottom: 0.65rem;
+}
+
+#charamake-app .part-settings-extensions:empty {
+  margin-bottom: 0;
+}
+
+#charamake-app .clock-mode-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+}
+
+#charamake-app .clock-mode-buttons .clock-mode-btn {
+  width: auto;
+  text-align: center;
+  text-transform: lowercase;
+  font-variant-numeric: tabular-nums;
+}
+
+#charamake-app #advancedColorSettings {
+  border-top: 1px solid var(--cm-panel-border);
+  padding-top: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+#charamake-app[data-hide-custom-color="true"] #advancedColorSettings {
+  display: none !important;
+}
+
+#charamake-app #advancedColorSettings h4 {
+  font-size: 0.72rem;
+  margin-bottom: 0.45rem;
+}
+
+#charamake-app .side-selector-label {
+  font-size: 0.72rem;
+  color: var(--cm-muted);
+}
+
+#charamake-app .side-btn {
+  padding: 0.25rem 0.5rem;
+  font-family: var(--cm-font);
+  font-size: 0.68rem;
+  border: 1px solid var(--cm-panel-border);
+  border-radius: 3px;
+  background: light-dark(#fff, #333);
+  cursor: pointer;
+}
+
+#charamake-app .side-btn:hover {
+  border-color: light-dark(#111, #bbb);
+  color: var(--cm-fg);
+}
+
+#charamake-app .side-selector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--cm-panel-border);
+}
+
+#charamake-app .side-btn.active {
+  background: var(--cm-select-bg);
+  border-color: var(--cm-select-border);
+  color: var(--cm-select-fg);
+}
+
+#charamake-app .mobile-tabs {
+  display: none;
+  border-bottom: 1px solid var(--cm-panel-border);
+}
+
+#charamake-app .tab-btn {
+  flex: 1;
+  padding: 0.65rem 0.5rem;
+  font-family: var(--cm-font);
+  font-size: 0.75rem;
+  background: light-dark(#fff, #333);
+  color: var(--cm-fg);
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+#charamake-app .tab-btn.active {
+  border-bottom-color: light-dark(#111, #eaeaea);
+  color: light-dark(#111, #eaeaea);
+}
+
+/* Desktop: both workspace panels visible */
+@media screen and (width > 768px) {
+  #charamake-app .tab-content {
+    display: block !important;
+  }
+
+  #charamake-app .control-section.tab-content {
+    display: flex !important;
+  }
+}
+
+@media screen and (width <= 768px) {
+  body.charamake-page #main {
+    width: 92%;
+    max-width: none;
+  }
+
+  #charamake-app .mobile-tabs {
+    display: flex;
+  }
+
+  #charamake-app .charamake-workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #charamake-app .charamake-panel--categories {
+    border-right: none;
+    border-bottom: 1px solid var(--cm-panel-border);
+  }
+
+  #charamake-app .charamake-panel-heading {
+    display: none;
+  }
+
+  #charamake-app .charamake-stage {
+    padding: 0.5rem;
+  }
+
+  body.charamake-page {
+    --cm-canvas-max-w: min(100%, 20rem);
+    --cm-canvas-max-h: min(22rem, 40vh);
+  }
+
+  #charamake-app #previewCanvas {
+    max-width: var(--cm-canvas-max-w);
+    max-height: var(--cm-canvas-max-h);
+  }
+
+  #charamake-app .tab-content {
+    display: none !important;
+  }
+
+  #charamake-app .tab-content.active-tab {
+    display: block !important;
+  }
+
+  #charamake-app .control-section.tab-content.active-tab {
+    display: flex !important;
+  }
+
+  #charamake-app .charamake-panel {
+    max-height: min(48vh, 22rem);
+  }
+
+  #charamake-app .charamake-toolbar-actions {
+    gap: 0.35rem;
+  }
+
+  #charamake-app .charamake-toolbar-actions .btn {
+    padding: 0.28rem 0.45rem;
+    font-size: 0.68rem;
+  }
+
+  #charamake-app .secret-password-input {
+    width: 6.5rem;
+  }
+}
+
+@media screen and (width <= 480px) {
+  body.charamake-page {
+    --cm-canvas-max-w: min(100%, 18rem);
+    --cm-canvas-max-h: min(19.75rem, 36vh);
+  }
+
+  #charamake-app .parts-grid {
+    gap: 0.35rem;
+  }
+}

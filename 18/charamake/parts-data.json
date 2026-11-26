@@ -1,0 +1,5828 @@
+{
+  "meta": {
+    "version": "2.0",
+    "canvasWidth": 600,
+    "canvasHeight": 845,
+    "projectRoot": "D:\\web\\100percent-health\\game\\charamake2",
+    "innerGroups": [
+      {
+        "id": "inner_group_1",
+        "name": "インナーグループ1"
+      },
+      {
+        "id": "pinafore1",
+        "name": "pinafore1"
+      },
+      {
+        "id": "shirts1-collar2",
+        "name": "shirts1-collar2"
+      }
+    ],
+    "secrets": [
+      {
+        "id": "secret_1",
+        "name": "シークレット1",
+        "passwordHash": "2ac9a6746aca543af8dff39894cfe8173afba21eb01c6fae33d52947222855ef"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "bg_transparent",
+      "name": "透過（なし）",
+      "category": "background",
+      "zIndex": 0,
+      "layers": [
+        {
+          "file": "parts/none.png"
+        }
+      ],
+      "colors": {},
+      "allowCustomColor": false,
+      "order": 10
+    },
+    {
+      "id": "body_normal",
+      "name": "通常体型",
+      "category": "body",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/basics/body/basebody.png"
+        },
+        {
+          "file": "parts/basics/body/hand1.png",
+          "zIndex": 100,
+          "animated": false
+        }
+      ],
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      },
+      "order": 10
+    },
+    {
+      "id": "bg_white",
+      "name": "背景（白）",
+      "category": "background",
+      "zIndex": 1,
+      "layers": [
+        {
+          "file": "parts/basics/background/white.png",
+          "animated": false
+        }
+      ],
+      "colors": {
+        "黒": {
+          "blend": "multiply",
+          "color": "#000000",
+          "opacity": 1
+        },
+        "白": {
+          "blend": "multiply",
+          "color": "#ffffff",
+          "opacity": 1
+        }
+      },
+      "order": 20
+    },
+    {
+      "id": "bg_gray",
+      "name": "背景（グレー）",
+      "category": "background",
+      "zIndex": 1,
+      "layers": [
+        {
+          "file": "parts/basics/background/gray.png",
+          "animated": false
+        }
+      ],
+      "colors": {
+        "黒": {
+          "blend": "multiply",
+          "color": "#000000",
+          "opacity": 1
+        },
+        "白": {
+          "blend": "overlay",
+          "color": "#ffffff",
+          "opacity": 1,
+          "hueOpacity": 0
+        },
+        "赤": {
+          "blend": "overlay",
+          "color": "#ff0000",
+          "opacity": 1,
+          "hueOpacity": 0,
+          "hueShift": 1
+        },
+        "青": {
+          "blend": "overlay",
+          "color": "#0000ff",
+          "opacity": 1
+        },
+        "緑": {
+          "blend": "overlay",
+          "color": "#00ff00",
+          "opacity": 1
+        },
+        "黄": {
+          "blend": "overlay",
+          "color": "#ffff00",
+          "opacity": 1
+        }
+      },
+      "order": 30
+    },
+    {
+      "id": "frame1-clock",
+      "name": "枠（時刻）",
+      "category": "frame",
+      "zIndex": 1000,
+      "layers": [
+        {
+          "file": "parts/basics/frame/frame1.png",
+          "animated": false
+        }
+      ],
+      "dynamicOverlay": {
+        "type": "datetime",
+        "signature": "♥100%health"
+      },
+      "unlocks": [],
+      "order": 10
+    },
+    {
+      "id": "frame1",
+      "name": "枠",
+      "category": "frame",
+      "zIndex": 1000,
+      "layers": [
+        {
+          "file": "parts/basics/frame/frame1.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 20
+    },
+    {
+      "id": "pupil1",
+      "name": "瞳1",
+      "category": "pupil",
+      "zIndex": 1150,
+      "layers": [
+        {
+          "file": "parts/face/pupil/pupil1.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [
+        "iris"
+      ],
+      "order": 10
+    },
+    {
+      "id": "pupil2",
+      "name": "瞳2",
+      "category": "pupil",
+      "zIndex": 1150,
+      "layers": [
+        {
+          "file": "parts/face/pupil/pupil2.png",
+          "animated": false
+        }
+      ],
+      "order": 20,
+      "unlocks": [
+        "iris"
+      ],
+      "hides": [
+        "iris3",
+        "eye-highlight9",
+        "eye-highlight10"
+      ]
+    },
+    {
+      "id": "pupil3",
+      "name": "瞳3",
+      "category": "pupil",
+      "zIndex": 1150,
+      "layers": [
+        {
+          "file": "parts/face/pupil/pupil3.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [
+        "iris"
+      ],
+      "order": 30
+    },
+    {
+      "id": "pupil4",
+      "name": "瞳4",
+      "category": "pupil",
+      "zIndex": 1150,
+      "layers": [
+        {
+          "file": "parts/face/pupil/pupil4.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 40
+    },
+    {
+      "id": "pupil5",
+      "name": "瞳5",
+      "category": "pupil",
+      "zIndex": 1150,
+      "layers": [
+        {
+          "file": "parts/face/pupil/pupil5.png",
+          "animated": false
+        }
+      ],
+      "hides": [
+        "eyelashes_jito3",
+        "eye-highlight"
+      ],
+      "order": 50
+    },
+    {
+      "id": "pupil6",
+      "name": "瞳6",
+      "category": "pupil",
+      "zIndex": 1150,
+      "layers": [
+        {
+          "file": "parts/face/pupil/pupil6.png",
+          "animated": false
+        }
+      ],
+      "order": 60,
+      "hides": [
+        "eye-highlight4",
+        "eye-highlight9",
+        "eye-highlight10"
+      ]
+    },
+    {
+      "id": "pupil7",
+      "name": "瞳7",
+      "category": "pupil",
+      "zIndex": 1150,
+      "layers": [
+        {
+          "file": "parts/face/pupil/pupil7.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [
+        "iris"
+      ],
+      "colors": {},
+      "order": 70
+    },
+    {
+      "id": "pupil8",
+      "name": "瞳8",
+      "category": "pupil",
+      "zIndex": 1150,
+      "layers": [
+        {
+          "file": "parts/face/pupil/pupil8.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [
+        "iris"
+      ],
+      "order": 80
+    },
+    {
+      "id": "pupil9",
+      "name": "瞳9",
+      "category": "pupil",
+      "zIndex": 1150,
+      "layers": [
+        {
+          "file": "parts/face/pupil/pupil9.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [
+        "iris"
+      ],
+      "order": 90
+    },
+    {
+      "id": "eyelashes_turi1",
+      "name": "ツリ目1",
+      "category": "eyelashes",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes1.png",
+          "animated": false
+        }
+      ],
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      },
+      "order": 10,
+      "unlocks": [
+        "eyelashes1-deco"
+      ]
+    },
+    {
+      "id": "eyelashes_normal1",
+      "name": "普通目1",
+      "category": "eyelashes",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes2.png",
+          "animated": false
+        }
+      ],
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      },
+      "unlocks": [
+        "eyelashes2-deco"
+      ],
+      "order": 20
+    },
+    {
+      "id": "eyelashes_normal2",
+      "name": "普通目2",
+      "category": "eyelashes",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes3.png",
+          "animated": false
+        }
+      ],
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      },
+      "unlocks": [
+        "eyelashes3-deco"
+      ],
+      "order": 30
+    },
+    {
+      "id": "eyelashes_normal3",
+      "name": "普通目3",
+      "category": "eyelashes",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes8.png",
+          "animated": false
+        }
+      ],
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      },
+      "unlocks": [
+        "eyelashes4-deco"
+      ],
+      "order": 40
+    },
+    {
+      "id": "eyelashes_jito1",
+      "name": "ジト目1",
+      "category": "eyelashes",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes5.png",
+          "animated": false
+        }
+      ],
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      },
+      "unlocks": [
+        "eyelashes6-deco"
+      ],
+      "order": 70
+    },
+    {
+      "id": "eyelashes_jito2",
+      "name": "ジト目2",
+      "category": "eyelashes",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes6.png",
+          "animated": false
+        }
+      ],
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      },
+      "unlocks": [
+        "eyelashes7-deco"
+      ],
+      "order": 80
+    },
+    {
+      "id": "eyelashes_jito3",
+      "name": "ジト目3",
+      "category": "eyelashes",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes7.png",
+          "animated": false
+        }
+      ],
+      "order": 90,
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      },
+      "unlocks": [
+        "eyelashes8-deco"
+      ]
+    },
+    {
+      "id": "iris_none",
+      "name": "瞳孔（なし）",
+      "category": "iris",
+      "zIndex": 1160,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "allowCustomColor": false,
+      "order": 80,
+      "isNone": true
+    },
+    {
+      "id": "iris1",
+      "name": "瞳孔1",
+      "category": "iris",
+      "zIndex": 1160,
+      "layers": [
+        {
+          "file": "parts/face/iris/iris1.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 10
+    },
+    {
+      "id": "iris2",
+      "name": "瞳孔2",
+      "category": "iris",
+      "zIndex": 1160,
+      "layers": [
+        {
+          "file": "parts/face/iris/iris2.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 20
+    },
+    {
+      "id": "iris3",
+      "name": "瞳孔3",
+      "category": "iris",
+      "zIndex": 1160,
+      "layers": [
+        {
+          "file": "parts/face/iris/iris3.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 30
+    },
+    {
+      "id": "iris4",
+      "name": "瞳孔4",
+      "category": "iris",
+      "zIndex": 1160,
+      "layers": [
+        {
+          "file": "parts/face/iris/iris4.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 40
+    },
+    {
+      "id": "iris5",
+      "name": "瞳孔5",
+      "category": "iris",
+      "zIndex": 1160,
+      "layers": [
+        {
+          "file": "parts/face/iris/iris5.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 50
+    },
+    {
+      "id": "iris6",
+      "name": "瞳孔6",
+      "category": "iris",
+      "zIndex": 1160,
+      "layers": [
+        {
+          "file": "parts/face/iris/iris6.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 60
+    },
+    {
+      "id": "iris7",
+      "name": "瞳孔7",
+      "category": "iris",
+      "zIndex": 1160,
+      "layers": [
+        {
+          "file": "parts/face/iris/iris7.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 70
+    },
+    {
+      "id": "eye-highlight1",
+      "name": "瞳ハイライト1",
+      "category": "eye-highlight",
+      "zIndex": 1170,
+      "layers": [
+        {
+          "file": "parts/face/eyehighlight/irishighlight4.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "eye-highlight2",
+      "name": "瞳ハイライト2",
+      "category": "eye-highlight",
+      "zIndex": 1170,
+      "layers": [
+        {
+          "file": "parts/face/eyehighlight/irishighlight2.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 20
+    },
+    {
+      "id": "eye-highlight3",
+      "name": "瞳ハイライト3",
+      "category": "eye-highlight",
+      "zIndex": 1170,
+      "layers": [
+        {
+          "file": "parts/face/eyehighlight/irishighlight3.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 30
+    },
+    {
+      "id": "eye-highlight4",
+      "name": "瞳ハイライト4",
+      "category": "eye-highlight",
+      "zIndex": 1170,
+      "layers": [
+        {
+          "file": "parts/face/eyehighlight/irishighlight1.png",
+          "animated": false
+        }
+      ],
+      "order": 40
+    },
+    {
+      "id": "eye-highlight5",
+      "name": "瞳ハイライト5",
+      "category": "eye-highlight",
+      "zIndex": 1170,
+      "layers": [
+        {
+          "file": "parts/face/eyehighlight/irishighlight5.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 50
+    },
+    {
+      "id": "eye-highlight6",
+      "name": "瞳ハイライト6",
+      "category": "eye-highlight",
+      "zIndex": 1170,
+      "layers": [
+        {
+          "file": "parts/face/eyehighlight/irishighlight6.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 60
+    },
+    {
+      "id": "eye-highlight7",
+      "name": "瞳ハイライト7",
+      "category": "eye-highlight",
+      "zIndex": 1170,
+      "layers": [
+        {
+          "file": "parts/face/eyehighlight/irishighlight7.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 70
+    },
+    {
+      "id": "eye-highlight8",
+      "name": "瞳ハイライト8",
+      "category": "eye-highlight",
+      "zIndex": 1170,
+      "layers": [
+        {
+          "file": "parts/face/eyehighlight/irishighlight8.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 80
+    },
+    {
+      "id": "eye-highlight9",
+      "name": "瞳ハイライト9",
+      "category": "eye-highlight",
+      "zIndex": 1170,
+      "layers": [
+        {
+          "file": "parts/face/eyehighlight/irishighlight9.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 90
+    },
+    {
+      "id": "eye-highlight10",
+      "name": "瞳ハイライト10",
+      "category": "eye-highlight",
+      "zIndex": 1170,
+      "layers": [
+        {
+          "file": "parts/face/eyehighlight/irishighlight10.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 100
+    },
+    {
+      "id": "eye-highlight11",
+      "name": "瞳ハイライト11",
+      "category": "eye-highlight",
+      "zIndex": 1170,
+      "layers": [
+        {
+          "file": "parts/face/eyehighlight/irishighlight11.png",
+          "animated": false
+        }
+      ],
+      "unlocks": [],
+      "order": 110
+    },
+    {
+      "id": "sclera1",
+      "name": "白目1",
+      "category": "sclera",
+      "zIndex": 1110,
+      "layers": [
+        {
+          "file": "parts/face/sclera/sclera1.png",
+          "animated": false
+        }
+      ],
+      "colors": {},
+      "order": 10
+    },
+    {
+      "id": "ears1",
+      "name": "耳1",
+      "category": "ears",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/ears/ear1R.png",
+          "animated": false
+        },
+        {
+          "file": "parts/face/ears/ear1L.png",
+          "animated": false
+        }
+      ],
+      "order": 10,
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      }
+    },
+    {
+      "id": "eyebrows1",
+      "name": "眉毛1",
+      "category": "eyebrow",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/eyebrows/eyebrows1.png",
+          "animated": false
+        }
+      ],
+      "order": 10,
+      "colors": {
+        "グレー": {
+          "image": "parts/face/eyebrows/eyebrows1-gray.png"
+        }
+      }
+    },
+    {
+      "id": "eyebrows2",
+      "name": "眉毛2",
+      "category": "eyebrow",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/eyebrows/eyebrows2.png",
+          "animated": false
+        }
+      ],
+      "order": 20,
+      "colors": {
+        "グレー": {
+          "image": "parts/face/eyebrows/eyebrows2-gray.png"
+        }
+      }
+    },
+    {
+      "id": "eyebrows3",
+      "name": "眉毛3",
+      "category": "eyebrow",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/eyebrows/eyebrows3.png",
+          "animated": false
+        }
+      ],
+      "order": 30,
+      "colors": {
+        "グレー": {
+          "image": "parts/face/eyebrows/eyebrows3-gray.png"
+        }
+      }
+    },
+    {
+      "id": "eyebrows4",
+      "name": "眉毛4",
+      "category": "eyebrow",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/eyebrows/eyebrows4.png",
+          "animated": false
+        }
+      ],
+      "order": 40,
+      "colors": {
+        "グレー": {
+          "image": "parts/face/eyebrows/eyebrows4-gray.png"
+        }
+      }
+    },
+    {
+      "id": "eyebrows5",
+      "name": "眉毛5",
+      "category": "eyebrow",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/eyebrows/eyebrows5.png",
+          "animated": false
+        }
+      ],
+      "order": 50,
+      "colors": {
+        "グレー": {
+          "image": "parts/face/eyebrows/eyebrows5-gray.png"
+        }
+      }
+    },
+    {
+      "id": "eyebrows6",
+      "name": "眉毛6",
+      "category": "eyebrow",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/eyebrows/eyebrows6.png",
+          "animated": false
+        }
+      ],
+      "order": 60,
+      "colors": {
+        "グレー": {
+          "image": "parts/face/eyebrows/eyebrows6-gray.png"
+        }
+      }
+    },
+    {
+      "id": "eyebrows7",
+      "name": "眉毛7",
+      "category": "eyebrow",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/eyebrows/eyebrows7.png",
+          "animated": false
+        }
+      ],
+      "order": 70,
+      "colors": {
+        "グレー": {
+          "image": "parts/face/eyebrows/eyebrows7-gray.png"
+        }
+      }
+    },
+    {
+      "id": "eyebrows8",
+      "name": "眉毛8",
+      "category": "eyebrow",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/eyebrows/eyebrows8.png",
+          "animated": false
+        }
+      ],
+      "order": 80,
+      "colors": {
+        "グレー": {
+          "image": "parts/face/eyebrows/eyebrows8-gray.png"
+        }
+      }
+    },
+    {
+      "id": "nose1",
+      "name": "鼻1",
+      "category": "nose",
+      "zIndex": 1107,
+      "layers": [
+        {
+          "file": "parts/face/nose/nose1.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "nose2",
+      "name": "鼻2",
+      "category": "nose",
+      "zIndex": 1106,
+      "layers": [
+        {
+          "file": "parts/face/nose/nose2.png",
+          "animated": false
+        }
+      ],
+      "order": 20,
+      "hides": [
+        "nose6"
+      ]
+    },
+    {
+      "id": "nose3",
+      "name": "鼻3",
+      "category": "nose",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/nose/nose3.png",
+          "animated": false
+        }
+      ],
+      "order": 30
+    },
+    {
+      "id": "nose4",
+      "name": "鼻4",
+      "category": "nose",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/nose/nose4.png",
+          "animated": false
+        }
+      ],
+      "order": 40
+    },
+    {
+      "id": "mouth1",
+      "name": "口1",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth1.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "mouth2",
+      "name": "口2",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth2.png",
+          "animated": false
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "mouth3",
+      "name": "口3",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth3.png",
+          "animated": false
+        }
+      ],
+      "order": 30
+    },
+    {
+      "id": "mouth4",
+      "name": "口4",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth4.png",
+          "animated": false,
+          "blendMode": "multiply"
+        }
+      ],
+      "order": 40
+    },
+    {
+      "id": "mouth5",
+      "name": "口5",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth5.png",
+          "animated": false
+        }
+      ],
+      "order": 50
+    },
+    {
+      "id": "mouth6",
+      "name": "口6",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth6.png",
+          "animated": false,
+          "blendMode": "multiply"
+        }
+      ],
+      "order": 60
+    },
+    {
+      "id": "mouth7",
+      "name": "口7",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth7.png",
+          "animated": false
+        }
+      ],
+      "order": 70
+    },
+    {
+      "id": "mouth8",
+      "name": "口8",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth8.png",
+          "animated": false
+        }
+      ],
+      "order": 80
+    },
+    {
+      "id": "mouth9",
+      "name": "口9",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth9.png",
+          "animated": false
+        }
+      ],
+      "order": 90
+    },
+    {
+      "id": "mouth10",
+      "name": "口10",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth10.png",
+          "animated": false
+        }
+      ],
+      "order": 100
+    },
+    {
+      "id": "mouth11",
+      "name": "口11",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth11.png",
+          "animated": false,
+          "blendMode": "multiply"
+        }
+      ],
+      "order": 110
+    },
+    {
+      "id": "mouth12",
+      "name": "口12",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth12.png",
+          "animated": false
+        }
+      ],
+      "order": 120
+    },
+    {
+      "id": "body_peace",
+      "name": "通常体型 (ピース)",
+      "category": "body",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/basics/body/basebody.png"
+        },
+        {
+          "file": "parts/basics/body/handpeace1.png",
+          "zIndex": 500,
+          "animated": false
+        },
+        {
+          "file": "parts/basics/body/handpeace2.png",
+          "animated": false,
+          "zIndex": 450
+        }
+      ],
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      },
+      "order": 20,
+      "poseId": "peace"
+    },
+    {
+      "id": "backhair1",
+      "name": "後ろ髪1",
+      "category": "backhair",
+      "zIndex": 10,
+      "layers": [
+        {
+          "file": "parts/hair/backhair/backhair1.png",
+          "animated": false
+        }
+      ],
+      "order": 10,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/backhair/backhair1-gray.png"
+        }
+      }
+    },
+    {
+      "id": "backhair2",
+      "name": "後ろ髪2",
+      "category": "backhair",
+      "zIndex": 10,
+      "layers": [
+        {
+          "file": "parts/hair/backhair/backhair2.png",
+          "animated": false
+        }
+      ],
+      "order": 20,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/backhair/backhair2-gray.png"
+        }
+      }
+    },
+    {
+      "id": "backhair3",
+      "name": "後ろ髪3",
+      "category": "backhair",
+      "zIndex": 10,
+      "layers": [
+        {
+          "file": "parts/hair/backhair/backhair3.png",
+          "animated": false
+        }
+      ],
+      "order": 30,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/backhair/backhair3-gray.png"
+        }
+      }
+    },
+    {
+      "id": "backhair4",
+      "name": "後ろ髪4",
+      "category": "backhair",
+      "zIndex": 10,
+      "layers": [
+        {
+          "file": "parts/hair/backhair/backhair4.png",
+          "animated": false
+        }
+      ],
+      "order": 40,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/backhair/backhair4-gray.png"
+        }
+      }
+    },
+    {
+      "id": "backhair5",
+      "name": "後ろ髪5",
+      "category": "backhair",
+      "zIndex": 10,
+      "layers": [
+        {
+          "file": "parts/hair/backhair/backhair5.png",
+          "animated": false
+        }
+      ],
+      "order": 50,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/backhair/backhair5-gray.png"
+        }
+      }
+    },
+    {
+      "id": "backhair6",
+      "name": "後ろ髪6",
+      "category": "backhair",
+      "zIndex": 10,
+      "layers": [
+        {
+          "file": "parts/hair/backhair/backhair6.png",
+          "animated": false
+        }
+      ],
+      "order": 60,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/backhair/backhair6-gray.png"
+        }
+      }
+    },
+    {
+      "id": "backhair7",
+      "name": "後ろ髪7",
+      "category": "backhair",
+      "zIndex": 10,
+      "layers": [
+        {
+          "file": "parts/hair/backhair/backhair7.png",
+          "animated": false
+        }
+      ],
+      "order": 70,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/backhair/backhair7-gray.png"
+        }
+      }
+    },
+    {
+      "id": "backhair8",
+      "name": "後ろ髪8",
+      "category": "backhair",
+      "zIndex": 10,
+      "layers": [
+        {
+          "file": "parts/hair/backhair/backhair8.png",
+          "animated": false
+        }
+      ],
+      "order": 80,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/backhair/backhair8-gray.png"
+        }
+      }
+    },
+    {
+      "id": "backhair9",
+      "name": "後ろ髪9",
+      "category": "backhair",
+      "zIndex": 10,
+      "layers": [
+        {
+          "file": "parts/hair/backhair/backhair9.png",
+          "animated": false
+        }
+      ],
+      "order": 90,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/backhair/backhair9-gray.png"
+        }
+      }
+    },
+    {
+      "id": "backhair10",
+      "name": "後ろ髪10",
+      "category": "backhair",
+      "zIndex": 10,
+      "layers": [
+        {
+          "file": "parts/hair/backhair/backhair10.png",
+          "animated": false
+        }
+      ],
+      "order": 100,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/backhair/backhair10-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs1",
+      "name": "前髪1",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs1.png",
+          "animated": false
+        }
+      ],
+      "order": 10,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs1-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs2",
+      "name": "前髪2",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs2.png",
+          "animated": false
+        }
+      ],
+      "order": 20,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs2-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs3",
+      "name": "前髪3",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs3.png",
+          "animated": false
+        }
+      ],
+      "order": 30,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs3-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs4",
+      "name": "前髪4",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs4.png",
+          "animated": false
+        }
+      ],
+      "order": 40,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs4-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs5",
+      "name": "前髪5",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs5.png",
+          "animated": false
+        }
+      ],
+      "order": 50,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs5-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs6",
+      "name": "前髪6",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs6.png",
+          "animated": false
+        }
+      ],
+      "order": 60,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs6-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs7",
+      "name": "前髪7",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs7.png",
+          "animated": false
+        }
+      ],
+      "order": 70,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs7-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs8",
+      "name": "前髪8",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs8.png",
+          "animated": false
+        }
+      ],
+      "order": 80,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs8-gray.png"
+        }
+      }
+    },
+    {
+      "id": "sidehair1",
+      "name": "横髪1",
+      "category": "sidehair",
+      "zIndex": 1310,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair1R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair1L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1290
+        }
+      ],
+      "order": 10,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair1R.png": "parts/hair/sidehair/sidehair1R-gray.png",
+            "parts/hair/sidehair/sidehair1L.png": "parts/hair/sidehair/sidehair1L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "sidehair2",
+      "name": "横髪2",
+      "category": "sidehair",
+      "zIndex": 1310,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair2R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair2L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1290
+        }
+      ],
+      "order": 20,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair2R.png": "parts/hair/sidehair/sidehair2R-gray.png",
+            "parts/hair/sidehair/sidehair2L.png": "parts/hair/sidehair/sidehair2L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "sidehair3",
+      "name": "横髪3",
+      "category": "sidehair",
+      "zIndex": 1310,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair3R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair3L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1290
+        }
+      ],
+      "order": 30,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair3R.png": "parts/hair/sidehair/sidehair3R-gray.png",
+            "parts/hair/sidehair/sidehair3L.png": "parts/hair/sidehair/sidehair3L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "sidehair4",
+      "name": "横髪4",
+      "category": "sidehair",
+      "zIndex": 1310,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair4R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair4L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1290
+        }
+      ],
+      "order": 40,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair4R.png": "parts/hair/sidehair/sidehair4R-gray.png",
+            "parts/hair/sidehair/sidehair4L.png": "parts/hair/sidehair/sidehair4L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "sidehair5",
+      "name": "横髪5",
+      "category": "sidehair",
+      "zIndex": 1310,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair5R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair5L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1290
+        }
+      ],
+      "order": 50,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair5R.png": "parts/hair/sidehair/sidehair5R-gray.png",
+            "parts/hair/sidehair/sidehair5L.png": "parts/hair/sidehair/sidehair5L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "sidehair6",
+      "name": "横髪6",
+      "category": "sidehair",
+      "zIndex": 1309,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair6R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair6L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1290
+        }
+      ],
+      "order": 60,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair6R.png": "parts/hair/sidehair/sidehair6R-gray.png",
+            "parts/hair/sidehair/sidehair6L.png": "parts/hair/sidehair/sidehair6L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "sidehair7",
+      "name": "横髪7",
+      "category": "sidehair",
+      "zIndex": 1310,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair7R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair7L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1290
+        }
+      ],
+      "order": 70,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair7R.png": "parts/hair/sidehair/sidehair7R-gray.png",
+            "parts/hair/sidehair/sidehair7L.png": "parts/hair/sidehair/sidehair7L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "sidehair8",
+      "name": "横髪8",
+      "category": "sidehair",
+      "zIndex": 1310,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair8R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair8L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1290
+        }
+      ],
+      "order": 80,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair8R.png": "parts/hair/sidehair/sidehair8R-gray.png",
+            "parts/hair/sidehair/sidehair8L.png": "parts/hair/sidehair/sidehair8L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "sidehair9",
+      "name": "横髪9",
+      "category": "sidehair",
+      "zIndex": 1311,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair9R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair9L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1290
+        }
+      ],
+      "order": 90,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair9R.png": "parts/hair/sidehair/sidehair9R-gray.png",
+            "parts/hair/sidehair/sidehair9L.png": "parts/hair/sidehair/sidehair9L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "sidehair10",
+      "name": "横髪10",
+      "category": "sidehair",
+      "zIndex": 1310,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair10R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair10L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1290
+        }
+      ],
+      "order": 100,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair10R.png": "parts/hair/sidehair/sidehair10R-gray.png",
+            "parts/hair/sidehair/sidehair10L.png": "parts/hair/sidehair/sidehair10L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "basehair",
+      "name": "basehair",
+      "category": "basehair",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/basics/body/basehair.png",
+          "animated": false
+        }
+      ],
+      "order": 10,
+      "colors": {
+        "グレー": {
+          "image": "parts/basics/body/basehair-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs9",
+      "name": "前髪9",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs9.png",
+          "animated": false
+        }
+      ],
+      "order": 90,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs9-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs10",
+      "name": "前髪10",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs10.png",
+          "animated": false
+        }
+      ],
+      "order": 100,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs10-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs11",
+      "name": "前髪11",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs11.png",
+          "animated": false
+        }
+      ],
+      "order": 110,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs11-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs12",
+      "name": "前髪12",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs12.png",
+          "animated": false
+        }
+      ],
+      "order": 120,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs12-gray.png"
+        }
+      }
+    },
+    {
+      "id": "backhair11",
+      "name": "後ろ髪11",
+      "category": "backhair",
+      "zIndex": 10,
+      "layers": [
+        {
+          "file": "parts/hair/backhair/backhair11.png",
+          "animated": false
+        }
+      ],
+      "order": 110,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/backhair/backhair11-gray.png"
+        }
+      }
+    },
+    {
+      "id": "sidehair11",
+      "name": "横髪11",
+      "category": "sidehair",
+      "zIndex": 1310,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair11R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair11L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1290
+        }
+      ],
+      "order": 110,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair11R.png": "parts/hair/sidehair/sidehair11R-gray.png",
+            "parts/hair/sidehair/sidehair11L.png": "parts/hair/sidehair/sidehair11L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "glasses-none",
+      "name": "なし",
+      "category": "glasses",
+      "zIndex": 1250,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "colors": {},
+      "allowCustomColor": false,
+      "order": 10,
+      "isNone": true
+    },
+    {
+      "id": "glasses1",
+      "name": "眼鏡1",
+      "category": "glasses",
+      "zIndex": 1310,
+      "layers": [
+        {
+          "file": "parts/accessories/head/glasses/glasses1-black.png",
+          "animated": false
+        }
+      ],
+      "colors": {
+        "白": {
+          "image": "parts/accessories/head/glasses1-white.png"
+        }
+      },
+      "order": 20,
+      "unlocks": [
+        "glasses1-deco"
+      ]
+    },
+    {
+      "id": "glasses2",
+      "name": "眼鏡2",
+      "category": "glasses",
+      "zIndex": 1310,
+      "layers": [
+        {
+          "file": "parts/accessories/head/glasses/glasses2.png",
+          "animated": false
+        }
+      ],
+      "order": 30,
+      "unlocks": [
+        "glasses2-deco"
+      ]
+    },
+    {
+      "id": "camisole1",
+      "name": "キャミソール1",
+      "category": "underwear",
+      "zIndex": 150,
+      "layers": [
+        {
+          "file": "parts/clothes/underwear/camisole1.png",
+          "animated": false
+        }
+      ],
+      "order": 10,
+      "hides": [
+        "vest1"
+      ]
+    },
+    {
+      "id": "innerwear1",
+      "name": "下着1",
+      "category": "underwear",
+      "zIndex": 150,
+      "layers": [
+        {
+          "file": "parts/clothes/underwear/innerwear1.png",
+          "animated": false
+        }
+      ],
+      "order": 20,
+      "hides": [
+        "vest1"
+      ]
+    },
+    {
+      "id": "sportsbra1",
+      "name": "スポーツブラ1",
+      "category": "underwear",
+      "zIndex": 150,
+      "layers": [
+        {
+          "file": "parts/clothes/underwear/sportsbra1.png",
+          "animated": false
+        }
+      ],
+      "order": 30,
+      "hides": [
+        "vest1"
+      ]
+    },
+    {
+      "id": "sclera2",
+      "name": "白目2",
+      "category": "sclera",
+      "zIndex": 1110,
+      "layers": [
+        {
+          "file": "parts/face/sclera/sclera1.png",
+          "animated": false
+        }
+      ],
+      "colors": {
+        "白目1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "白目2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "白目3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      },
+      "order": 20
+    },
+    {
+      "id": "ahoge_none",
+      "name": "none",
+      "category": "ahoge",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts\\none.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "ahoge1",
+      "name": "アホ毛1",
+      "category": "ahoge",
+      "zIndex": 1100,
+      "layers": [
+        {
+          "file": "parts/hair/ahoge/ahoge1.png",
+          "animated": false
+        }
+      ],
+      "order": 20,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/ahoge/ahoge1-gray.png"
+        }
+      },
+      "hides": [
+        "ahoge2",
+        "ahoge3",
+        "ahoge4",
+        "ahoge5"
+      ]
+    },
+    {
+      "id": "ahoge2",
+      "name": "アホ毛2",
+      "category": "ahoge",
+      "zIndex": 1100,
+      "layers": [
+        {
+          "file": "parts/hair/ahoge/ahoge2.png",
+          "animated": false
+        }
+      ],
+      "order": 30,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/ahoge/ahoge2-gray.png"
+        }
+      },
+      "hides": [
+        "ahoge1",
+        "ahoge3",
+        "ahoge4",
+        "ahoge5"
+      ]
+    },
+    {
+      "id": "ahoge3",
+      "name": "アホ毛3",
+      "category": "ahoge",
+      "zIndex": 1100,
+      "layers": [
+        {
+          "file": "parts/hair/ahoge/ahoge3.png",
+          "animated": false
+        }
+      ],
+      "order": 40,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/ahoge/ahoge3-gray.png"
+        }
+      },
+      "hides": [
+        "ahoge1",
+        "ahoge2",
+        "ahoge4",
+        "ahoge5"
+      ]
+    },
+    {
+      "id": "ahoge4",
+      "name": "アホ毛4",
+      "category": "ahoge",
+      "zIndex": 1100,
+      "layers": [
+        {
+          "file": "parts/hair/ahoge/ahoge4.png",
+          "animated": false
+        }
+      ],
+      "order": 50,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/ahoge/ahoge4-gray.png"
+        }
+      },
+      "hides": [
+        "ahoge1",
+        "ahoge2",
+        "ahoge3",
+        "ahoge5"
+      ]
+    },
+    {
+      "id": "odango1",
+      "name": "おだんご1",
+      "category": "ahoge",
+      "zIndex": 1101,
+      "layers": [
+        {
+          "file": "parts/hair/ahoge/odango1L.png",
+          "animated": false,
+          "side": "left"
+        },
+        {
+          "file": "parts/hair/ahoge/odango1R.png",
+          "animated": false,
+          "side": "right"
+        }
+      ],
+      "order": 60,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/ahoge/odango1L.png": "parts/hair/ahoge/odango1L-gray.png",
+            "parts/hair/ahoge/odango1R.png": "parts/hair/ahoge/odango1R-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "petittail",
+      "name": "ミニツインテール",
+      "category": "ahoge",
+      "zIndex": 1100,
+      "layers": [
+        {
+          "file": "parts/hair/ahoge/petittailL.png",
+          "animated": false,
+          "side": "left"
+        },
+        {
+          "file": "parts/hair/ahoge/petittailR.png",
+          "animated": false,
+          "side": "right"
+        }
+      ],
+      "order": 70,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/ahoge/petittailL.png": "parts/hair/ahoge/petittailL-gray.png",
+            "parts/hair/ahoge/petittailR.png": "parts/hair/ahoge/petittailR-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "bottoms-none",
+      "name": "none",
+      "category": "bottoms",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "allowCustomColor": false,
+      "order": 40
+    },
+    {
+      "id": "halfpants1",
+      "name": "ハーフパンツ1",
+      "category": "bottoms",
+      "zIndex": 250,
+      "layers": [
+        {
+          "file": "parts\\clothes\\bottoms\\halfpants1.png",
+          "animated": false
+        },
+        {
+          "file": "parts\\clothes\\bottoms\\halfpants1overray.png",
+          "zIndex": 650,
+          "animated": false
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "schooluniform_pleatedskirt1",
+      "name": "制服プリーツスカート1",
+      "category": "bottoms",
+      "zIndex": 250,
+      "layers": [
+        {
+          "file": "parts\\clothes\\bottoms\\schooluniform_pleatedskirt1.png",
+          "animated": false
+        },
+        {
+          "file": "parts\\clothes\\bottoms\\schooluniform_pleatedskirt1overray.png",
+          "zIndex": 650,
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "socks-none",
+      "name": "none",
+      "category": "socks",
+      "zIndex": 150,
+      "layers": [
+        {
+          "file": "parts\\none.png",
+          "animated": false
+        }
+      ],
+      "allowCustomColor": false,
+      "order": 10
+    },
+    {
+      "id": "blacktights1",
+      "name": "黒タイツ1",
+      "category": "socks",
+      "zIndex": 150,
+      "layers": [
+        {
+          "file": "parts\\clothes\\socks\\blacktights1_.png",
+          "animated": false
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "highsocks1",
+      "name": "ハイソックス1",
+      "category": "socks",
+      "zIndex": 150,
+      "layers": [
+        {
+          "file": "parts\\clothes\\socks\\highsocks1white.png",
+          "animated": false
+        }
+      ],
+      "colors": {
+        "黒": {
+          "image": "parts\\clothes\\socks\\highsocks1black.png"
+        }
+      },
+      "order": 30
+    },
+    {
+      "id": "shirts1",
+      "name": "シャツ1",
+      "category": "tops1",
+      "zIndex": 250,
+      "layers": [
+        {
+          "file": "parts/clothes/tops/shirts1-base.png",
+          "animated": false
+        }
+      ],
+      "order": 10,
+      "unlocks": [
+        "shirts1-collar",
+        "shirts1-sleeve",
+        "cardigan",
+        "shirts1-collar-accessories"
+      ]
+    },
+    {
+      "id": "tops_none",
+      "name": "なし",
+      "category": "tops1",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "order": 30,
+      "unlocks": [
+        "cardigan",
+        "underwear"
+      ]
+    },
+    {
+      "id": "shirts1-collar1",
+      "name": "シャツ1襟1",
+      "category": "shirts1-collar",
+      "zIndex": 255,
+      "layers": [
+        {
+          "file": "parts/clothes/tops/shirts1-collar/shirts1-collar1-fg.png",
+          "animated": false
+        },
+        {
+          "file": "parts/clothes/tops/shirts1-collar/shirts1-collar1-bg.png",
+          "animated": false,
+          "zIndex": 251
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "shirts1-collar2",
+      "name": "シャツ1襟2",
+      "category": "shirts1-collar",
+      "zIndex": 255,
+      "layers": [
+        {
+          "file": "parts/clothes/tops/shirts1-collar/shirts1-collar2-fg.png",
+          "animated": false
+        },
+        {
+          "file": "parts/clothes/tops/shirts1-collar/shirts1-collar2-bg.png",
+          "animated": false,
+          "zIndex": 251
+        }
+      ],
+      "order": 10,
+      "masksInnerGroups": [
+        "shirts1-collar2"
+      ]
+    },
+    {
+      "id": "shirts1-collar3",
+      "name": "シャツ1襟3",
+      "category": "shirts1-collar",
+      "zIndex": 250,
+      "layers": [
+        {
+          "file": "parts/clothes/tops/shirts1-collar/shirts1-collar3.png",
+          "animated": false
+        }
+      ],
+      "order": 10,
+      "hides": [
+        "shirts1-collar-accessories"
+      ]
+    },
+    {
+      "id": "shirts1-sleeve1",
+      "name": "シャツ1-袖1",
+      "category": "shirts1-sleeve",
+      "zIndex": 240,
+      "layers": [
+        {
+          "file": "parts/clothes/tops/shirts1-sleeve/shirts1-sleeve1.png",
+          "animated": false,
+          "innerGroup": "inner_group_1",
+          "maskedFile": "parts/clothes/tops/shirts1-sleeve/shirts1-sleeve1-masked.png"
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "shirts1-sleeve-none",
+      "name": "袖なし",
+      "category": "shirts1-sleeve",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "jacket1",
+      "name": "ジャケット1",
+      "category": "outer",
+      "zIndex": 295,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false,
+          "poseFiles": {
+            "peace": "parts/clothes/outer/jacket1hand-front.png"
+          },
+          "zIndex": 610
+        },
+        {
+          "file": "parts/none.png",
+          "zIndex": 600,
+          "animated": false,
+          "poseFiles": {
+            "peace": "parts/clothes/outer/jacket1hand-back.png"
+          }
+        },
+        {
+          "file": "parts/clothes/outer/jacket1-right.png",
+          "animated": false,
+          "zIndex": 750
+        },
+        {
+          "file": "parts/clothes/outer/jacket1-left.png",
+          "animated": false,
+          "zIndex": 560
+        },
+        {
+          "file": "parts/clothes/outer/jacket1collar.png",
+          "zIndex": 90,
+          "animated": false
+        }
+      ],
+      "order": 10,
+      "masksInnerGroups": [
+        "inner_group_1"
+      ],
+      "hides": [
+        "pinafore"
+      ]
+    },
+    {
+      "id": "outer-none",
+      "name": "アウターなし",
+      "category": "outer",
+      "zIndex": 98,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "eyepatch1",
+      "name": "眼帯1",
+      "category": "face-accessories",
+      "zIndex": 1285,
+      "layers": [
+        {
+          "file": "parts/accessories/face/eyepatch1.png",
+          "animated": false
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "face-accessories-none",
+      "name": "なし",
+      "category": "face-accessories",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "head-accessories-none",
+      "name": "なし",
+      "category": "head-accessories",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "babushka1",
+      "name": "バブーシュカ1",
+      "category": "head-accessories",
+      "zIndex": 1350,
+      "layers": [
+        {
+          "file": "parts/accessories/head/babushka1.png",
+          "animated": false
+        },
+        {
+          "file": "parts/accessories/head/babushka1back.png",
+          "animated": false,
+          "zIndex": 600
+        }
+      ],
+      "order": 20,
+      "hides": [
+        "sidehair1",
+        "sidehair2",
+        "sidehair3",
+        "sidehair4",
+        "sidehair5",
+        "sidehair8",
+        "sidehair10",
+        "sidehair11",
+        "sidehair12",
+        "ahoge1",
+        "ahoge2",
+        "ahoge3",
+        "ahoge4",
+        "hair-highlight"
+      ]
+    },
+    {
+      "id": "sidehair12",
+      "name": "横髪12",
+      "category": "sidehair",
+      "zIndex": 1309,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair12R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair12L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1290
+        }
+      ],
+      "order": 110,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair12R.png": "parts/hair/sidehair/sidehair12R-gray.png",
+            "parts/hair/sidehair/sidehair12L.png": "parts/hair/sidehair/sidehair12L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "bra1",
+      "name": "ブラ1",
+      "category": "underwear",
+      "zIndex": 150,
+      "layers": [
+        {
+          "file": "parts/clothes/underwear/bra1.png",
+          "animated": false
+        }
+      ],
+      "order": 40,
+      "hides": [
+        "vest1"
+      ]
+    },
+    {
+      "id": "underwear-none",
+      "name": "下着なし",
+      "category": "underwear",
+      "zIndex": 150,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "order": 40,
+      "secret": "secret_1",
+      "hides": [
+        "vest1"
+      ]
+    },
+    {
+      "id": "hair-highlight1",
+      "name": "髪ハイライト1",
+      "category": "hair-highlight",
+      "zIndex": 1340,
+      "layers": [
+        {
+          "file": "parts/hair/hairhighlight/hairhighlight1.png",
+          "animated": false,
+          "blendMode": "screen"
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "hair-highlight2",
+      "name": "髪ハイライト2",
+      "category": "hair-highlight",
+      "zIndex": 1340,
+      "layers": [
+        {
+          "file": "parts/hair/hairhighlight/hairhighlight2.png",
+          "animated": false,
+          "blendMode": "screen"
+        },
+        {
+          "file": "parts/hair/hairhighlight/おでこガード.png",
+          "zIndex": 200,
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "hair-highlight3",
+      "name": "髪ハイライト3",
+      "category": "hair-highlight",
+      "zIndex": 1340,
+      "layers": [
+        {
+          "file": "parts/hair/hairhighlight/hairhighlight3.png",
+          "animated": false,
+          "blendMode": "screen"
+        },
+        {
+          "file": "parts/hair/hairhighlight/おでこガード.png",
+          "zIndex": 200,
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "hair-highlight4",
+      "name": "髪ハイライト4",
+      "category": "hair-highlight",
+      "zIndex": 1340,
+      "layers": [
+        {
+          "file": "parts/hair/hairhighlight/hairhighlight4.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "blush1",
+      "name": "頬ブラシ1",
+      "category": "blush",
+      "zIndex": 1210,
+      "layers": [
+        {
+          "file": "parts/face/blush/blush1.png",
+          "animated": false,
+          "blendMode": "multiply"
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "blush2",
+      "name": "頬ブラシ2",
+      "category": "blush",
+      "zIndex": 1210,
+      "layers": [
+        {
+          "file": "parts/face/blush/blush2.png",
+          "animated": false,
+          "blendMode": "multiply"
+        }
+      ],
+      "order": 30
+    },
+    {
+      "id": "blush3",
+      "name": "頬ブラシ3",
+      "category": "blush",
+      "zIndex": 1210,
+      "layers": [
+        {
+          "file": "parts/face/blush/blush3.png",
+          "animated": false,
+          "blendMode": "multiply"
+        }
+      ],
+      "order": 40
+    },
+    {
+      "id": "blush4",
+      "name": "頬ブラシ4",
+      "category": "blush",
+      "zIndex": 1210,
+      "layers": [
+        {
+          "file": "parts/face/blush/blush4.png",
+          "animated": false,
+          "blendMode": "multiply"
+        }
+      ],
+      "order": 50
+    },
+    {
+      "id": "blush5",
+      "name": "頬ブラシ5",
+      "category": "blush",
+      "zIndex": 1210,
+      "layers": [
+        {
+          "file": "parts/face/blush/blush5.png",
+          "animated": false,
+          "blendMode": "multiply"
+        }
+      ],
+      "order": 60
+    },
+    {
+      "id": "blush6",
+      "name": "頬ブラシ6",
+      "category": "blush",
+      "zIndex": 1210,
+      "layers": [
+        {
+          "file": "parts/face/blush/blush6.png",
+          "animated": false,
+          "blendMode": "multiply"
+        }
+      ],
+      "order": 70
+    },
+    {
+      "id": "black-dress",
+      "name": "黒ドレス",
+      "category": "tops1",
+      "zIndex": 250,
+      "layers": [
+        {
+          "file": "parts/clothes/tops/black-dress/black-dress-base.png",
+          "animated": false
+        },
+        {
+          "file": "parts/clothes/tops/black-dress/black-dress-skirt.png",
+          "animated": false,
+          "zIndex": 550
+        },
+        {
+          "file": "parts/clothes/tops/black-dress/black-dress-collar-bg.png",
+          "animated": false,
+          "zIndex": 90
+        }
+      ],
+      "order": 20,
+      "hides": [
+        "jacket1",
+        "tracktop",
+        "bottoms",
+        "cardigan",
+        "vest1"
+      ],
+      "unlocks": [
+        "black-dress-collar",
+        "black-dress-accessories"
+      ]
+    },
+    {
+      "id": "black-dress-collar-1",
+      "name": "黒ドレス襟1",
+      "category": "black-dress-collar",
+      "zIndex": 300,
+      "layers": [
+        {
+          "file": "parts/clothes/tops/black-dress/collar/black-dress-collar1.png",
+          "animated": false
+        }
+      ],
+      "order": 10,
+      "unlocks": [
+        "pinafore"
+      ]
+    },
+    {
+      "id": "cardigan",
+      "name": "カーディガン",
+      "category": "tops2",
+      "zIndex": 555,
+      "layers": [
+        {
+          "file": "parts/clothes/tops/cardigan/cardigan-right.png",
+          "animated": false,
+          "zIndex": 700
+        },
+        {
+          "file": "parts/clothes/tops/cardigan/cardigan-left.png",
+          "animated": false
+        },
+        {
+          "file": "parts/none.png",
+          "animated": false,
+          "poseFiles": {
+            "peace": "parts/clothes/tops/cardigan/cardigan-peace.png"
+          },
+          "zIndex": 605
+        },
+        {
+          "file": "parts/clothes/tops/cardigan/cardigan-bg.png",
+          "zIndex": 100,
+          "animated": false
+        }
+      ],
+      "order": 20,
+      "masksInnerGroups": [
+        "inner_group_1"
+      ],
+      "hides": [
+        "pinafore"
+      ]
+    },
+    {
+      "id": "pinafore",
+      "name": "ピナフォア",
+      "category": "tops2",
+      "zIndex": 260,
+      "layers": [
+        {
+          "file": "parts\\clothes\\tops\\pinafore\\pinafore-bg.png",
+          "animated": false
+        },
+        {
+          "file": "parts\\clothes\\tops\\pinafore\\pinafore-base.png",
+          "animated": false,
+          "innerGroup": "pinafore1",
+          "maskedFile": "parts\\clothes\\tops\\pinafore\\pinafore-base-cut1.png"
+        },
+        {
+          "file": "parts\\clothes\\tops\\pinafore\\pinafore-skirt.png",
+          "animated": false,
+          "zIndex": 670
+        }
+      ],
+      "order": 40,
+      "hides": [
+        "cardigan"
+      ]
+    },
+    {
+      "id": "blush-none",
+      "name": "なし",
+      "category": "blush",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "trackpants",
+      "name": "ジャージズボン",
+      "category": "bottoms",
+      "zIndex": 250,
+      "layers": [
+        {
+          "file": "parts/clothes/bottoms/trackpants/trackpants_hip.png",
+          "animated": false
+        },
+        {
+          "file": "parts/clothes/bottoms/trackpants/trackpants.png",
+          "animated": false,
+          "zIndex": 650
+        }
+      ],
+      "order": 30
+    },
+    {
+      "id": "tops-none",
+      "name": "なし",
+      "category": "tops2",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "tracktop",
+      "name": "ジャージ上",
+      "category": "tops2",
+      "zIndex": 255,
+      "layers": [
+        {
+          "file": "parts/clothes/tops/tracktop/tracktop.png",
+          "animated": false
+        },
+        {
+          "file": "parts/none.png",
+          "animated": false,
+          "poseFiles": {
+            "peace": "parts/clothes/tops/tracktop/tracktop-peace.png"
+          },
+          "zIndex": 605
+        },
+        {
+          "file": "parts/clothes/tops/tracktop/tracktop-hip.png",
+          "animated": false
+        }
+      ],
+      "order": 30,
+      "masksInnerGroups": [
+        "pinafore1",
+        "inner_group_1"
+      ]
+    },
+    {
+      "id": "lower_eyelid1",
+      "name": "下まぶた1",
+      "category": "lower_eyelid",
+      "zIndex": 1205,
+      "layers": [
+        {
+          "file": "parts\\face\\lowereyelid\\lowereyelid1.png",
+          "animated": false
+        }
+      ],
+      "order": 20,
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      }
+    },
+    {
+      "id": "lower_eyelid_none",
+      "name": "なし",
+      "category": "lower_eyelid",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "lower_eyelid2",
+      "name": "下まぶた2",
+      "category": "lower_eyelid",
+      "zIndex": 1205,
+      "layers": [
+        {
+          "file": "parts\\face\\lowereyelid\\lowereyelid2.png",
+          "animated": false
+        }
+      ],
+      "order": 30,
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      }
+    },
+    {
+      "id": "lower_eyelashes1",
+      "name": "下まつ毛1",
+      "category": "lower_eyelid",
+      "zIndex": 1205,
+      "layers": [
+        {
+          "file": "parts\\face\\lowereyelid\\lowereyelashes1.png",
+          "animated": false,
+          "blendMode": "multiply"
+        }
+      ],
+      "order": 40,
+      "colors": {},
+      "allowCustomColor": false
+    },
+    {
+      "id": "darkcircles1",
+      "name": "くま1",
+      "category": "lower_eyelid",
+      "zIndex": 1205,
+      "layers": [
+        {
+          "file": "parts\\face\\lowereyelid\\darkcircles1.png",
+          "animated": false,
+          "blendMode": "multiply"
+        }
+      ],
+      "order": 50
+    },
+    {
+      "id": "nose5",
+      "name": "鼻5",
+      "category": "nose",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/nose/nose5.png",
+          "animated": false
+        }
+      ],
+      "order": 50
+    },
+    {
+      "id": "nose6",
+      "name": "鼻6",
+      "category": "nose",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/nose/nose6.png",
+          "animated": false
+        }
+      ],
+      "order": 50,
+      "hides": [
+        "nose2"
+      ]
+    },
+    {
+      "id": "nose7",
+      "name": "鼻7",
+      "category": "nose",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/nose/nose7.png",
+          "animated": false
+        }
+      ],
+      "order": 50
+    },
+    {
+      "id": "pupil10",
+      "name": "瞳10",
+      "category": "pupil",
+      "zIndex": 1150,
+      "layers": [
+        {
+          "file": "parts/face/pupil/pupil10.png",
+          "animated": false
+        }
+      ],
+      "order": 100,
+      "hides": [
+        "eye-highlight10",
+        "eye-highlight9"
+      ]
+    },
+    {
+      "id": "darkcircles2",
+      "name": "くま2",
+      "category": "lower_eyelid",
+      "zIndex": 1205,
+      "layers": [
+        {
+          "file": "parts\\face\\lowereyelid\\darkcircles2b.png",
+          "animated": false
+        },
+        {
+          "file": "parts\\face\\lowereyelid\\darkcircles2a.png",
+          "animated": false
+        }
+      ],
+      "order": 60,
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      }
+    },
+    {
+      "id": "darkcircles3",
+      "name": "くま3",
+      "category": "lower_eyelid",
+      "zIndex": 1205,
+      "layers": [
+        {
+          "file": "parts\\face\\lowereyelid\\darkcircles3.png",
+          "animated": false
+        }
+      ],
+      "order": 60,
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      }
+    },
+    {
+      "id": "lower_eyelashes2",
+      "name": "下まつ毛2",
+      "category": "lower_eyelid",
+      "zIndex": 1205,
+      "layers": [
+        {
+          "file": "parts\\face\\lowereyelid\\lowereyelashes2.png",
+          "animated": false,
+          "blendMode": "multiply"
+        }
+      ],
+      "order": 40,
+      "colors": {},
+      "allowCustomColor": false
+    },
+    {
+      "id": "lower_eyelashes3",
+      "name": "下まつ毛3",
+      "category": "lower_eyelid",
+      "zIndex": 1205,
+      "layers": [
+        {
+          "file": "parts\\face\\lowereyelid\\lowereyelashes3.png",
+          "animated": false,
+          "blendMode": "multiply"
+        }
+      ],
+      "order": 40,
+      "colors": {},
+      "allowCustomColor": false
+    },
+    {
+      "id": "eyelashes1-deco1",
+      "name": "装飾1",
+      "category": "eyelashes1-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes1-deco/eyelashes1-deco1.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "eyelashes1-deco2",
+      "name": "装飾2",
+      "category": "eyelashes1-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes1-deco/eyelashes1-deco2.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "eyelashes1-deco3",
+      "name": "装飾3",
+      "category": "eyelashes1-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes1-deco/eyelashes1-deco3.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "eyelashes1-deco4",
+      "name": "装飾4",
+      "category": "eyelashes1-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes1-deco/eyelashes1-deco4.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "eyelashes2-deco2",
+      "name": "装飾2",
+      "category": "eyelashes2-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes2-deco/eyelashes2-deco2.png",
+          "animated": false
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "eyelashes2-deco1",
+      "name": "装飾1",
+      "category": "eyelashes2-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes2-deco/eyelashes2-deco1.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "eyelashes2-deco3",
+      "name": "装飾3",
+      "category": "eyelashes2-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes2-deco/eyelashes2-deco3.png",
+          "animated": false
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "eyelashes3-deco1",
+      "name": "装飾1",
+      "category": "eyelashes3-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes3-deco/eyelashes3-deco1.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "eyelashes3-deco2",
+      "name": "装飾2",
+      "category": "eyelashes3-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes3-deco/eyelashes3-deco2.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "eyelashes3-deco3",
+      "name": "装飾3",
+      "category": "eyelashes3-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes3-deco/eyelashes3-deco3.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "eyelashes3-deco4",
+      "name": "装飾4",
+      "category": "eyelashes3-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes3-deco/eyelashes3-deco4.png",
+          "animated": false
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "eyelashes4-deco1",
+      "name": "装飾1",
+      "category": "eyelashes4-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes4-deco/eyelashes4-deco1.png",
+          "animated": false
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "eyelashes4-deco2",
+      "name": "装飾2",
+      "category": "eyelashes4-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes4-deco/eyelashes4-deco2.png",
+          "animated": false
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "eyelashes_normal4",
+      "name": "普通目4",
+      "category": "eyelashes",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes4.png",
+          "animated": false
+        }
+      ],
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      },
+      "order": 50,
+      "unlocks": [
+        "eyelashes5-deco"
+      ]
+    },
+    {
+      "id": "eyelashes5-deco1",
+      "name": "装飾1",
+      "category": "eyelashes5-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes5-deco/eyelashes5-deco1.png",
+          "animated": false
+        }
+      ],
+      "order": 30
+    },
+    {
+      "id": "eyelashes5-deco2",
+      "name": "装飾2",
+      "category": "eyelashes5-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes5-deco/eyelashes5-deco2.png",
+          "animated": false
+        }
+      ],
+      "order": 30
+    },
+    {
+      "id": "eyelashes5-deco3",
+      "name": "装飾3",
+      "category": "eyelashes5-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes5-deco/eyelashes5-deco3.png",
+          "animated": false
+        }
+      ],
+      "order": 30
+    },
+    {
+      "id": "eyelashes6-deco1",
+      "name": "装飾1",
+      "category": "eyelashes6-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes6-deco/eyelashes6-deco1.png",
+          "animated": false
+        }
+      ],
+      "order": 40
+    },
+    {
+      "id": "eyelashes6-deco2",
+      "name": "装飾2",
+      "category": "eyelashes6-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes6-deco/eyelashes6-deco2.png",
+          "animated": false
+        }
+      ],
+      "order": 40
+    },
+    {
+      "id": "eyelashes7-deco2",
+      "name": "装飾2",
+      "category": "eyelashes7-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes7-deco/eyelashes7-deco2.png",
+          "animated": false
+        }
+      ],
+      "order": 50
+    },
+    {
+      "id": "eyelashes7-deco3",
+      "name": "装飾3",
+      "category": "eyelashes7-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes7-deco/eyelashes7-deco3.png",
+          "animated": false
+        }
+      ],
+      "order": 50
+    },
+    {
+      "id": "eyelashes8-deco1",
+      "name": "装飾1",
+      "category": "eyelashes8-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes8-deco/eyelashes8-deco1.png",
+          "animated": false
+        }
+      ],
+      "order": 60
+    },
+    {
+      "id": "eyelashes8-deco2",
+      "name": "装飾2",
+      "category": "eyelashes8-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes8-deco/eyelashes8-deco2.png",
+          "animated": false
+        }
+      ],
+      "order": 60
+    },
+    {
+      "id": "eyelashes8-deco3",
+      "name": "装飾3",
+      "category": "eyelashes8-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes8-deco/eyelashes8-deco3.png",
+          "animated": false
+        }
+      ],
+      "order": 60
+    },
+    {
+      "id": "eyelashes_normal5",
+      "name": "普通目5",
+      "category": "eyelashes",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes9.png",
+          "animated": false
+        }
+      ],
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      },
+      "order": 60,
+      "unlocks": [
+        "eyelashes9-deco"
+      ]
+    },
+    {
+      "id": "eyelashes9-deco1",
+      "name": "装飾1",
+      "category": "eyelashes9-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes9-deco/eyelashes9-deco1.png",
+          "animated": false
+        }
+      ],
+      "order": 70
+    },
+    {
+      "id": "eyelashes9-deco2",
+      "name": "装飾2",
+      "category": "eyelashes9-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes9-deco/eyelashes9-deco2.png",
+          "animated": false
+        }
+      ],
+      "order": 70
+    },
+    {
+      "id": "eyelashes9-deco3",
+      "name": "装飾3",
+      "category": "eyelashes9-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes9-deco/eyelashes9-deco3.png",
+          "animated": false
+        }
+      ],
+      "order": 70
+    },
+    {
+      "id": "eyelashes_jito4",
+      "name": "ジト目4",
+      "category": "eyelashes",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes10.png",
+          "animated": false
+        }
+      ],
+      "order": 100,
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      },
+      "unlocks": [
+        "eyelashes10-deco"
+      ]
+    },
+    {
+      "id": "eyelashes10-deco1",
+      "name": "装飾1",
+      "category": "eyelashes10-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes10-deco/eyelashes10-deco1.png",
+          "animated": false
+        }
+      ],
+      "order": 80
+    },
+    {
+      "id": "eyelashes10-deco2",
+      "name": "装飾2",
+      "category": "eyelashes10-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes10-deco/eyelashes10-deco2.png",
+          "animated": false
+        }
+      ],
+      "order": 80
+    },
+    {
+      "id": "eyelashes10-deco3",
+      "name": "装飾3",
+      "category": "eyelashes10-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes10-deco/eyelashes10-deco3.png",
+          "animated": false
+        }
+      ],
+      "order": 80
+    },
+    {
+      "id": "eyelashes_close1",
+      "name": "閉じ目1",
+      "category": "eyelashes",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes11.png",
+          "animated": false
+        }
+      ],
+      "order": 110,
+      "colors": {
+        "肌色1": {
+          "blend": "multiply",
+          "color": "#f0f0f0",
+          "opacity": 1
+        },
+        "肌色2": {
+          "blend": "multiply",
+          "color": "#cfcfcf",
+          "opacity": 1
+        },
+        "肌色3": {
+          "blend": "multiply",
+          "color": "#a1a1a1",
+          "opacity": 1
+        }
+      },
+      "unlocks": [
+        "eyelashes11-deco"
+      ],
+      "hides": [
+        "lower_eyelid"
+      ]
+    },
+    {
+      "id": "eyelashes11-deco1",
+      "name": "装飾1",
+      "category": "eyelashes11-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes11-deco/eyelashes11-deco1.png",
+          "animated": false
+        }
+      ],
+      "order": 90
+    },
+    {
+      "id": "eyelashes11-deco2",
+      "name": "装飾2",
+      "category": "eyelashes11-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes11-deco/eyelashes11-deco2.png",
+          "animated": false
+        }
+      ],
+      "order": 90
+    },
+    {
+      "id": "eyelashes11-deco3",
+      "name": "装飾3",
+      "category": "eyelashes11-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes11-deco/eyelashes11-deco3.png",
+          "animated": false
+        }
+      ],
+      "order": 90
+    },
+    {
+      "id": "eyelashes11-deco4",
+      "name": "装飾4",
+      "category": "eyelashes11-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes11-deco/eyelashes11-deco4.png",
+          "animated": false
+        }
+      ],
+      "order": 90
+    },
+    {
+      "id": "eyelashes11-deco5",
+      "name": "装飾5",
+      "category": "eyelashes11-deco",
+      "zIndex": 1200,
+      "layers": [
+        {
+          "file": "parts/face/eyelashes/eyelashes11-deco/eyelashes11-deco5.png",
+          "animated": false
+        }
+      ],
+      "order": 90
+    },
+    {
+      "id": "glasses1-deco1",
+      "name": "装飾1",
+      "category": "glasses1-deco",
+      "zIndex": 1305,
+      "layers": [
+        {
+          "file": "parts/accessories/head/glasses/glasses1-light/glasses1-light1.png",
+          "animated": false
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "glasses1-deco2",
+      "name": "装飾2",
+      "category": "glasses1-deco",
+      "zIndex": 1305,
+      "layers": [
+        {
+          "file": "parts/accessories/head/glasses/glasses1-light/glasses1-light2.png",
+          "animated": false
+        }
+      ],
+      "order": 30
+    },
+    {
+      "id": "glasses1-deco3",
+      "name": "装飾3（瓶底）",
+      "category": "glasses1-deco",
+      "zIndex": 1305,
+      "layers": [
+        {
+          "file": "parts/accessories/head/glasses/glasses1-light/glasses1-light3.png",
+          "animated": false
+        }
+      ],
+      "order": 40
+    },
+    {
+      "id": "glasses1-deco-none",
+      "name": "なし",
+      "category": "glasses1-deco",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "order": 10,
+      "isNone": true
+    },
+    {
+      "id": "glasses2-deco1",
+      "name": "装飾1",
+      "category": "glasses2-deco",
+      "zIndex": 1290,
+      "layers": [
+        {
+          "file": "parts/accessories/head/glasses/glasses2-light/glasses2-light1.png",
+          "animated": false
+        }
+      ],
+      "colors": {},
+      "order": 50
+    },
+    {
+      "id": "glasses2-deco2",
+      "name": "装飾2",
+      "category": "glasses2-deco",
+      "zIndex": 1290,
+      "layers": [
+        {
+          "file": "parts/accessories/head/glasses/glasses2-light/glasses2-light2.png",
+          "animated": false
+        }
+      ],
+      "colors": {},
+      "order": 50
+    },
+    {
+      "id": "glasses2-deco-none",
+      "name": "なし",
+      "category": "glasses2-deco",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "order": 50,
+      "isNone": true
+    },
+    {
+      "id": "frame-deco-none",
+      "name": "なし",
+      "category": "frame-deco1",
+      "zIndex": 0,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "isNone": true,
+      "order": 10
+    },
+    {
+      "id": "frame-deco-heart",
+      "name": "ハート",
+      "category": "frame-deco1",
+      "zIndex": 10000,
+      "layers": [
+        {
+          "file": "parts\\basics\\frame-deco1\\heart1.png",
+          "animated": false
+        }
+      ],
+      "order": 20,
+      "colors": {
+        "黒": {
+          "blend": "multiply",
+          "color": "#000000",
+          "opacity": 1
+        },
+        "白": {
+          "blend": "lighten",
+          "color": "#ffffff",
+          "opacity": 1
+        },
+        "赤": {
+          "blend": "screen",
+          "color": "#ff0000",
+          "opacity": 1
+        },
+        "青": {
+          "blend": "screen",
+          "color": "#0000ff",
+          "opacity": 1
+        }
+      }
+    },
+    {
+      "id": "frame-deco-sparkle",
+      "name": "キラキラ",
+      "category": "frame-deco1",
+      "zIndex": 10000,
+      "layers": [
+        {
+          "file": "parts\\basics\\frame-deco1\\sparkle1.png",
+          "animated": false
+        }
+      ],
+      "order": 30,
+      "colors": {
+        "黒": {
+          "blend": "multiply",
+          "color": "#000000",
+          "opacity": 1
+        }
+      }
+    },
+    {
+      "id": "frame-deco-censored",
+      "name": "目隠し",
+      "category": "frame-deco1",
+      "zIndex": 10000,
+      "layers": [
+        {
+          "file": "parts\\basics\\frame-deco1\\censored.png",
+          "animated": false
+        }
+      ],
+      "order": 40
+    },
+    {
+      "id": "frame-deco-leaves",
+      "name": "木の葉っぱ",
+      "category": "frame-deco1",
+      "zIndex": 10000,
+      "layers": [
+        {
+          "file": "parts\\basics\\frame-deco1\\leaves.png",
+          "animated": false
+        }
+      ],
+      "order": 40
+    },
+    {
+      "id": "frame-deco-seikin",
+      "name": "セイキン",
+      "category": "frame-deco1",
+      "zIndex": 10000,
+      "layers": [
+        {
+          "file": "parts\\basics\\frame-deco1\\seikin.png",
+          "animated": false
+        }
+      ],
+      "order": 40
+    },
+    {
+      "id": "nose-band-aid",
+      "name": "鼻ばんそうこう",
+      "category": "face-accessories",
+      "zIndex": 1215,
+      "layers": [
+        {
+          "file": "parts\\accessories\\face\\nose-band-aid.png",
+          "animated": false
+        }
+      ],
+      "order": 30
+    },
+    {
+      "id": "cheek-band-aid",
+      "name": "頬ばんそうこう",
+      "category": "face-accessories",
+      "zIndex": 1215,
+      "layers": [
+        {
+          "file": "parts\\accessories\\face\\cheek-band-aid.png",
+          "animated": false
+        }
+      ],
+      "order": 30
+    },
+    {
+      "id": "food-warmer",
+      "name": "フードウォーマー",
+      "category": "head-accessories",
+      "zIndex": 1350,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\food-warmer\\food-warmer-bg.png",
+          "zIndex": 1,
+          "animated": false
+        },
+        {
+          "file": "parts\\accessories\\head\\food-warmer\\food-warmer-leftear.png",
+          "zIndex": 1250,
+          "animated": false
+        },
+        {
+          "file": "parts\\accessories\\head\\food-warmer\\food-warmer-fg.png",
+          "zIndex": 1350,
+          "animated": false
+        }
+      ],
+      "order": 30,
+      "hides": [
+        "ahoge",
+        "backhair9",
+        "backhair11"
+      ]
+    },
+    {
+      "id": "0per-cap",
+      "name": "0% cap",
+      "category": "head-accessories",
+      "zIndex": 1350,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\cap\\0per-cap-bg.png",
+          "zIndex": 1,
+          "animated": false
+        },
+        {
+          "file": "parts\\accessories\\head\\cap\\0per-cap-fg.png",
+          "animated": false
+        }
+      ],
+      "order": 40,
+      "hides": [
+        "ahoge"
+      ],
+      "colors": {
+        "白": {
+          "blend": "color-dodge",
+          "color": "#c9c9c9",
+          "opacity": 0.6
+        },
+        "黒": {
+          "blend": "color-burn",
+          "color": "#6b6b6b",
+          "opacity": 1
+        }
+      }
+    },
+    {
+      "id": "flat-cap",
+      "name": "ハンチング帽",
+      "category": "head-accessories",
+      "zIndex": 1350,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\flat-cap\\flat-cap-bg.png",
+          "zIndex": 1,
+          "animated": false
+        },
+        {
+          "file": "parts\\accessories\\head\\flat-cap\\flat-cap-fg.png",
+          "animated": false
+        }
+      ],
+      "order": 50,
+      "hides": [
+        "ahoge"
+      ],
+      "colors": {}
+    },
+    {
+      "id": "glasses3",
+      "name": "眼鏡3",
+      "category": "glasses",
+      "zIndex": 1310,
+      "layers": [
+        {
+          "file": "parts/accessories/head/glasses/glasses3.png",
+          "animated": false
+        },
+        {
+          "file": "parts/accessories/head/glasses/glasses3-nosepad.png",
+          "animated": false,
+          "zIndex": 1289
+        }
+      ],
+      "order": 40,
+      "unlocks": [
+        "glasses3-deco"
+      ]
+    },
+    {
+      "id": "glasses3-deco1",
+      "name": "装飾1",
+      "category": "glasses3-deco",
+      "zIndex": 1290,
+      "layers": [
+        {
+          "file": "parts/accessories/head/glasses/glasses3-light/glasses3-light1.png",
+          "animated": false
+        }
+      ],
+      "colors": {},
+      "order": 60
+    },
+    {
+      "id": "glasses3-deco2",
+      "name": "装飾2",
+      "category": "glasses3-deco",
+      "zIndex": 1290,
+      "layers": [
+        {
+          "file": "parts/accessories/head/glasses/glasses3-light/glasses3-light2.png",
+          "animated": false
+        }
+      ],
+      "colors": {},
+      "order": 60
+    },
+    {
+      "id": "glasses3-deco-none",
+      "name": "なし",
+      "category": "glasses3-deco",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "order": 60,
+      "isNone": true
+    },
+    {
+      "id": "gb-frame1",
+      "name": "枠1",
+      "category": "bg-deco",
+      "zIndex": 2,
+      "layers": [
+        {
+          "file": "parts\\basics\\background\\bg-pettern\\bg-frame1.png",
+          "animated": false
+        }
+      ],
+      "order": 20,
+      "colors": {
+        "グレー": {
+          "blend": "screen",
+          "color": "#8c8c8c",
+          "opacity": 1
+        },
+        "白": {
+          "blend": "screen",
+          "color": "#ffffff",
+          "opacity": 1
+        }
+      }
+    },
+    {
+      "id": "bg-deco-none",
+      "name": "なし",
+      "category": "bg-deco",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "order": 10,
+      "isNone": true
+    },
+    {
+      "id": "sun-visor",
+      "name": "サンバイザー",
+      "category": "head-accessories",
+      "zIndex": 1350,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\sun-visor-black.png",
+          "animated": false
+        },
+        {
+          "file": "parts\\accessories\\head\\sun-visor-black-bg.png",
+          "zIndex": 1,
+          "animated": false
+        }
+      ],
+      "order": 60,
+      "hides": [
+        "ahoge"
+      ],
+      "colors": {}
+    },
+    {
+      "id": "backhair12",
+      "name": "後ろ髪12",
+      "category": "backhair",
+      "zIndex": 10,
+      "layers": [
+        {
+          "file": "parts/hair/backhair/backhair12.png",
+          "animated": false
+        }
+      ],
+      "order": 110,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/backhair/backhair12-gray.png"
+        }
+      }
+    },
+    {
+      "id": "backhair13",
+      "name": "後ろ髪13",
+      "category": "backhair",
+      "zIndex": 10,
+      "layers": [
+        {
+          "file": "parts/hair/backhair/backhair13.png",
+          "animated": false
+        }
+      ],
+      "order": 110,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/backhair/backhair13-gray.png"
+        }
+      }
+    },
+    {
+      "id": "backhair14",
+      "name": "後ろ髪14",
+      "category": "backhair",
+      "zIndex": 10,
+      "layers": [
+        {
+          "file": "parts/hair/backhair/backhair14.png",
+          "animated": false
+        }
+      ],
+      "order": 110,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/backhair/backhair14-gray.png"
+        }
+      }
+    },
+    {
+      "id": "backhair15",
+      "name": "後ろ髪15",
+      "category": "backhair",
+      "zIndex": 10,
+      "layers": [
+        {
+          "file": "parts/hair/backhair/backhair15.png",
+          "animated": false
+        }
+      ],
+      "order": 110,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/backhair/backhair15-gray.png"
+        }
+      }
+    },
+    {
+      "id": "backhair16",
+      "name": "後ろ髪16",
+      "category": "backhair",
+      "zIndex": 10,
+      "layers": [
+        {
+          "file": "parts/hair/backhair/backhair16.png",
+          "animated": false
+        }
+      ],
+      "order": 110,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/backhair/backhair16-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs13",
+      "name": "前髪13",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs13.png",
+          "animated": false
+        }
+      ],
+      "order": 120,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs13-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs14",
+      "name": "前髪14",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs14.png",
+          "animated": false
+        }
+      ],
+      "order": 120,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs14-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs15",
+      "name": "前髪15",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs15.png",
+          "animated": false
+        }
+      ],
+      "order": 120,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs15-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs16",
+      "name": "前髪16",
+      "category": "bangs",
+      "zIndex": 1289,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs16.png",
+          "animated": false
+        }
+      ],
+      "order": 120,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs16-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs17",
+      "name": "前髪17",
+      "category": "bangs",
+      "zIndex": 1289,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs17.png",
+          "animated": false
+        }
+      ],
+      "order": 120,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs17-gray.png"
+        }
+      }
+    },
+    {
+      "id": "sidehair-ear1",
+      "name": "横髪（耳後ろ）1",
+      "category": "sidehair-ear",
+      "zIndex": 1300,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair-ear/sidehair-ear1R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair-ear/sidehair-ear1L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1285
+        }
+      ],
+      "order": 20,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair-ear/sidehair-ear1R.png": "parts/hair/sidehair/sidehair-ear/sidehair-ear1R-gray.png",
+            "parts/hair/sidehair/sidehair-ear/sidehair-ear1L.png": "parts/hair/sidehair/sidehair-ear/sidehair-ear1L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "sidehair-ear2",
+      "name": "横髪（耳後ろ）2",
+      "category": "sidehair-ear",
+      "zIndex": 1300,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair-ear/sidehair-ear2R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair-ear/sidehair-ear2L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1285
+        }
+      ],
+      "order": 30,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair-ear/sidehair-ear2R.png": "parts/hair/sidehair/sidehair-ear/sidehair-ear2R-gray.png",
+            "parts/hair/sidehair/sidehair-ear/sidehair-ear2L.png": "parts/hair/sidehair/sidehair-ear/sidehair-ear2L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "sidehair-ear3",
+      "name": "横髪（耳後ろ）3",
+      "category": "sidehair-ear",
+      "zIndex": 1300,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair-ear/sidehair-ear3R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair-ear/sidehair-ear3L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1285
+        }
+      ],
+      "order": 40,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair-ear/sidehair-ear3R.png": "parts/hair/sidehair/sidehair-ear/sidehair-ear3R-gray.png",
+            "parts/hair/sidehair/sidehair-ear/sidehair-ear3L.png": "parts/hair/sidehair/sidehair-ear/sidehair-ear3L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "sideair-ear-none",
+      "name": "なし",
+      "category": "sidehair-ear",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "isNone": true,
+      "order": 10
+    },
+    {
+      "id": "mouth13",
+      "name": "口13",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth13.png",
+          "animated": false
+        }
+      ],
+      "order": 120
+    },
+    {
+      "id": "mouth14",
+      "name": "口14",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth14.png",
+          "animated": false
+        }
+      ],
+      "order": 120
+    },
+    {
+      "id": "mouth15",
+      "name": "口15",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth15.png",
+          "animated": false
+        }
+      ],
+      "order": 120
+    },
+    {
+      "id": "mouth16",
+      "name": "口16",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth16.png",
+          "animated": false
+        }
+      ],
+      "order": 120
+    },
+    {
+      "id": "mouth17",
+      "name": "口17",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth17.png",
+          "animated": false
+        }
+      ],
+      "order": 120
+    },
+    {
+      "id": "mouth18",
+      "name": "口18",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth18.png",
+          "animated": false
+        }
+      ],
+      "order": 120
+    },
+    {
+      "id": "mouth19",
+      "name": "口19",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth19.png",
+          "animated": false
+        }
+      ],
+      "order": 120
+    },
+    {
+      "id": "frame-none",
+      "name": "枠なし",
+      "category": "frame",
+      "zIndex": 1000,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "order": 30,
+      "isNone": true
+    },
+    {
+      "id": "ahoge5",
+      "name": "アホ毛5",
+      "category": "ahoge",
+      "zIndex": 1100,
+      "layers": [
+        {
+          "file": "parts/hair/ahoge/ahoge5.png",
+          "animated": false
+        }
+      ],
+      "order": 50,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/ahoge/ahoge5-gray.png"
+        }
+      },
+      "hides": [
+        "ahoge1",
+        "ahoge2",
+        "ahoge3",
+        "ahoge4"
+      ]
+    },
+    {
+      "id": "sidehair-ear4",
+      "name": "横髪（耳後ろ）4",
+      "category": "sidehair-ear",
+      "zIndex": 1300,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair-ear/sidehair-ear4R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair-ear/sidehair-ear4L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1285
+        }
+      ],
+      "order": 40,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair-ear/sidehair-ear4R.png": "parts/hair/sidehair/sidehair-ear/sidehair-ear4R-gray.png",
+            "parts/hair/sidehair/sidehair-ear/sidehair-ear4L.png": "parts/hair/sidehair/sidehair-ear/sidehair-ear4L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "sidehair-ear5",
+      "name": "横髪（耳後ろ）5",
+      "category": "sidehair-ear",
+      "zIndex": 1300,
+      "layers": [
+        {
+          "file": "parts/hair/sidehair/sidehair-ear/sidehair-ear5R.png",
+          "animated": false,
+          "side": "right"
+        },
+        {
+          "file": "parts/hair/sidehair/sidehair-ear/sidehair-ear5L.png",
+          "animated": false,
+          "side": "left",
+          "zIndex": 1285
+        }
+      ],
+      "order": 40,
+      "colors": {
+        "グレー": {
+          "images": {
+            "parts/hair/sidehair/sidehair-ear/sidehair-ear5R.png": "parts/hair/sidehair/sidehair-ear/sidehair-ear5R-gray.png",
+            "parts/hair/sidehair/sidehair-ear/sidehair-ear5L.png": "parts/hair/sidehair/sidehair-ear/sidehair-ear5L-gray.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "bangs18",
+      "name": "前髪18",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs18.png",
+          "animated": false
+        }
+      ],
+      "order": 120,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs18-gray.png"
+        }
+      }
+    },
+    {
+      "id": "bangs19",
+      "name": "前髪19",
+      "category": "bangs",
+      "zIndex": 1315,
+      "layers": [
+        {
+          "file": "parts/hair/bangs/bangs19.png",
+          "animated": false
+        }
+      ],
+      "order": 120,
+      "colors": {
+        "グレー": {
+          "image": "parts/hair/bangs/bangs19-gray.png"
+        }
+      }
+    },
+    {
+      "id": "vest1",
+      "name": "ベスト",
+      "category": "tops2",
+      "zIndex": 254,
+      "layers": [
+        {
+          "file": "parts\\clothes\\tops\\vest1.png",
+          "animated": false
+        }
+      ],
+      "order": 50
+    },
+    {
+      "id": "shirts1-collar-accessories-none",
+      "name": "なし",
+      "category": "shirts1-collar-accessories",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "order": 10,
+      "isNone": true
+    },
+    {
+      "id": "shirts1-collar-accessories-ribbon",
+      "name": "リボン",
+      "category": "shirts1-collar-accessories",
+      "zIndex": 300,
+      "layers": [
+        {
+          "file": "parts\\clothes\\tops\\shirts1-collar-accessories\\ribbon.png",
+          "animated": false,
+          "innerGroup": "shirts1-collar2",
+          "maskedFile": "parts\\clothes\\tops\\shirts1-collar-accessories\\shirts1-collar2-ribbon.png"
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "shirts1-collar-accessories-tie",
+      "name": "ネクタイ",
+      "category": "shirts1-collar-accessories",
+      "zIndex": 254,
+      "layers": [
+        {
+          "file": "parts\\clothes\\tops\\shirts1-collar-accessories\\tie.png",
+          "animated": false,
+          "innerGroup": "shirts1-collar2",
+          "maskedFile": "parts\\clothes\\tops\\shirts1-collar-accessories\\shirts1-collar2-tie.png"
+        }
+      ],
+      "order": 30
+    },
+    {
+      "id": "shirts1-collar-accessories-crosstie",
+      "name": "クロスタイ",
+      "category": "shirts1-collar-accessories",
+      "zIndex": 254,
+      "layers": [
+        {
+          "file": "parts\\clothes\\tops\\shirts1-collar-accessories\\crosstie.png",
+          "animated": false,
+          "innerGroup": "shirts1-collar2",
+          "maskedFile": "parts\\clothes\\tops\\shirts1-collar-accessories\\shirts1-collar2-crosstie.png"
+        }
+      ],
+      "order": 40
+    },
+    {
+      "id": "black-dress-collar-2",
+      "name": "黒ドレス襟2",
+      "category": "black-dress-collar",
+      "zIndex": 300,
+      "layers": [
+        {
+          "file": "parts/clothes/tops/black-dress/collar/black-dress-collar1.png",
+          "animated": false
+        },
+        {
+          "file": "parts/clothes/tops/black-dress/collar/black-dress-collar2.png",
+          "zIndex": 301,
+          "animated": false
+        }
+      ],
+      "order": 20,
+      "unlocks": [
+        "pinafore"
+      ]
+    },
+    {
+      "id": "black-dress-accessories-none",
+      "name": "なし",
+      "category": "black-dress-accessories",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "isNone": true,
+      "order": 10
+    },
+    {
+      "id": "black-dress-accessories-ribbon",
+      "name": "黒リボン",
+      "category": "black-dress-accessories",
+      "zIndex": 305,
+      "layers": [
+        {
+          "file": "parts\\clothes\\tops\\black-dress\\accessories\\black-ribbon.png",
+          "animated": false
+        }
+      ],
+      "isNone": true,
+      "order": 10
+    },
+    {
+      "id": "glasses4",
+      "name": "眼鏡4",
+      "category": "glasses",
+      "zIndex": 1310,
+      "layers": [
+        {
+          "file": "parts/accessories/head/glasses/glasses4.png",
+          "animated": false
+        }
+      ],
+      "order": 40
+    },
+    {
+      "id": "head-rebbon1",
+      "name": "リボン飾り",
+      "category": "head-accessories",
+      "zIndex": 1350,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\head-rebbon1-black.png",
+          "animated": false
+        }
+      ],
+      "order": 70,
+      "colors": {
+        "白": {
+          "image": "parts/accessories/head/head-rebbon1-white.png",
+          "blend": "color-dodge",
+          "color": "#1a1a1a"
+        }
+      }
+    },
+    {
+      "id": "beret",
+      "name": "ベレー帽",
+      "category": "head-accessories",
+      "zIndex": 1350,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\beret-fg.png",
+          "animated": false
+        },
+        {
+          "file": "parts\\accessories\\head\\beret-bg.png",
+          "zIndex": 1,
+          "animated": false
+        }
+      ],
+      "order": 70,
+      "hides": [
+        "ahoge1",
+        "ahoge2",
+        "ahoge3",
+        "ahoge4",
+        "ahoge5",
+        "odango1"
+      ]
+    },
+    {
+      "id": "hairclip-none",
+      "name": "なし",
+      "category": "hairclip",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "isNone": true,
+      "order": 10
+    },
+    {
+      "id": "hairclip1",
+      "name": "ヘアピン1",
+      "category": "hairclip",
+      "zIndex": 1320,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\hairclip\\hairclip1-black.png",
+          "animated": false
+        }
+      ],
+      "isNone": true,
+      "order": 10,
+      "colors": {
+        "白": {
+          "image": "parts/accessories/head/hairclip/hairclip1-white.png"
+        }
+      }
+    },
+    {
+      "id": "hairclip2",
+      "name": "ヘアピン2",
+      "category": "hairclip",
+      "zIndex": 1320,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\hairclip\\hairclip2-black.png",
+          "animated": false
+        }
+      ],
+      "isNone": true,
+      "order": 10,
+      "colors": {
+        "白": {
+          "image": "parts/accessories/head/hairclip/hairclip2-white.png"
+        }
+      }
+    },
+    {
+      "id": "hairclip3",
+      "name": "ヘアピン3",
+      "category": "hairclip",
+      "zIndex": 1320,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\hairclip\\hairclip3-black.png",
+          "animated": false
+        }
+      ],
+      "isNone": true,
+      "order": 10,
+      "colors": {
+        "白": {
+          "image": "parts/accessories/head/hairclip/hairclip3-white.png"
+        }
+      }
+    },
+    {
+      "id": "hairclip4",
+      "name": "ヘアピン4",
+      "category": "hairclip",
+      "zIndex": 1320,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\hairclip\\hairclip4-black.png",
+          "animated": false
+        }
+      ],
+      "isNone": true,
+      "order": 10,
+      "colors": {
+        "白": {
+          "image": "parts/accessories/head/hairclip/hairclip4-white.png"
+        }
+      },
+      "hides": [
+        "bangs1",
+        "bangs4",
+        "bangs5",
+        "bangs6",
+        "sidehair7",
+        "bangs8",
+        "bangs9",
+        "bangs10",
+        "bangs12",
+        "bangs13",
+        "bangs14",
+        "bangs15",
+        "bangs16",
+        "bangs17",
+        "bangs18",
+        "bangs7",
+        "bangs3"
+      ]
+    },
+    {
+      "id": "hairclip5",
+      "name": "ヘアピン5",
+      "category": "hairclip",
+      "zIndex": 1320,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\hairclip\\hairclip5-black.png",
+          "animated": false
+        }
+      ],
+      "isNone": true,
+      "order": 10,
+      "colors": {
+        "白": {
+          "image": "parts/accessories/head/hairclip/hairclip5-white.png"
+        }
+      },
+      "hides": [
+        "bangs1",
+        "bangs2",
+        "bangs3",
+        "bangs4",
+        "bangs5",
+        "bangs6",
+        "bangs8",
+        "bangs9",
+        "bangs10",
+        "bangs12",
+        "bangs13",
+        "bangs14",
+        "bangs15",
+        "bangs16",
+        "bangs17"
+      ]
+    },
+    {
+      "id": "hairclip6",
+      "name": "ヘアピン6",
+      "category": "hairclip",
+      "zIndex": 1320,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\hairclip\\hairclip6-black.png",
+          "animated": false
+        }
+      ],
+      "isNone": true,
+      "order": 10,
+      "colors": {
+        "白": {
+          "image": "parts/accessories/head/hairclip/hairclip6-white.png"
+        }
+      },
+      "hides": [
+        "bangs1",
+        "bangs2",
+        "bangs3",
+        "bangs4",
+        "bangs5",
+        "bangs6",
+        "bangs8",
+        "bangs9",
+        "bangs10",
+        "bangs12",
+        "bangs13",
+        "bangs14",
+        "bangs15",
+        "bangs16",
+        "bangs17"
+      ]
+    },
+    {
+      "id": "hairclip7",
+      "name": "ヘアピン7",
+      "category": "hairclip",
+      "zIndex": 1320,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\hairclip\\hairclip7-black.png",
+          "animated": false
+        }
+      ],
+      "isNone": true,
+      "order": 10,
+      "colors": {
+        "白": {
+          "image": "parts/accessories/head/hairclip/hairclip7-white.png"
+        }
+      },
+      "hides": [
+        "bangs1",
+        "bangs2",
+        "bangs3",
+        "bangs4",
+        "bangs5",
+        "bangs6",
+        "bangs8",
+        "bangs9",
+        "bangs10",
+        "bangs12",
+        "bangs13",
+        "bangs14",
+        "bangs15",
+        "bangs16",
+        "bangs17"
+      ]
+    },
+    {
+      "id": "headband1",
+      "name": "カチューシャ1",
+      "category": "head-accessories",
+      "zIndex": 1350,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\headband\\headband1-black.png",
+          "animated": false
+        }
+      ],
+      "order": 70,
+      "colors": {
+        "白": {
+          "image": "parts/accessories/head/headband/headband1-white.png",
+          "blend": "color-dodge",
+          "color": "#1a1a1a"
+        }
+      },
+      "unlocks": [
+        "headband-accessories"
+      ]
+    },
+    {
+      "id": "headband-accessories-none",
+      "name": "なし",
+      "category": "headband-accessories",
+      "zIndex": 100,
+      "layers": [
+        {
+          "file": "parts/none.png",
+          "animated": false
+        }
+      ],
+      "order": 10,
+      "isNone": true
+    },
+    {
+      "id": "headband-accessories-ribbon1",
+      "name": "リボン1",
+      "category": "headband-accessories",
+      "zIndex": 1350,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\headband\\headband-ribbon1.png",
+          "animated": false
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "headband-accessories-ribbon2",
+      "name": "リボン2",
+      "category": "headband-accessories",
+      "zIndex": 1350,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\headband\\headband-ribbon2.png",
+          "animated": false
+        }
+      ],
+      "order": 30
+    },
+    {
+      "id": "headband-accessories-flower",
+      "name": "花",
+      "category": "headband-accessories",
+      "zIndex": 1350,
+      "layers": [
+        {
+          "file": "parts\\accessories\\head\\headband\\headband-flower.png",
+          "animated": false
+        }
+      ],
+      "order": 40
+    },
+    {
+      "id": "mouth20",
+      "name": "口20",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth20.png",
+          "animated": false
+        }
+      ],
+      "order": 120
+    },
+    {
+      "id": "mouth21",
+      "name": "口21",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth21.png",
+          "animated": false
+        }
+      ],
+      "order": 120
+    },
+    {
+      "id": "mouth22",
+      "name": "口22",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth22.png",
+          "animated": false
+        }
+      ],
+      "order": 120
+    },
+    {
+      "id": "mouth23",
+      "name": "口23",
+      "category": "mouth",
+      "zIndex": 1105,
+      "layers": [
+        {
+          "file": "parts/face/mouth/mouth23.png",
+          "animated": false
+        }
+      ],
+      "order": 120
+    }
+  ],
+  "categories": [
+    {
+      "id": "background",
+      "name": "背景",
+      "order": 1,
+      "selectionMode": "single",
+      "hidden": false,
+      "group": "basics"
+    },
+    {
+      "id": "body",
+      "name": "体型",
+      "order": 2,
+      "selectionMode": "single",
+      "hidden": false,
+      "group": "basics",
+      "colorGroup": "skin"
+    },
+    {
+      "id": "glasses",
+      "name": "眼鏡",
+      "order": 50,
+      "selectionMode": "single",
+      "group": "accessories",
+      "hidden": false
+    },
+    {
+      "id": "eyebrow",
+      "name": "眉毛",
+      "order": 10,
+      "selectionMode": "single",
+      "hidden": false,
+      "group": "face",
+      "colorGroup": "hair"
+    },
+    {
+      "id": "frame",
+      "name": "フレーム1",
+      "order": 60,
+      "selectionMode": "single",
+      "group": "decoration",
+      "hidden": false
+    },
+    {
+      "id": "pupil",
+      "name": "瞳",
+      "order": 35,
+      "selectionMode": "single",
+      "group": "face",
+      "hidden": false
+    },
+    {
+      "id": "eyelashes",
+      "name": "まつ毛",
+      "order": 20,
+      "selectionMode": "single",
+      "group": "face",
+      "hidden": false,
+      "colorGroup": "skin"
+    },
+    {
+      "id": "iris",
+      "name": "瞳装飾",
+      "order": 40,
+      "selectionMode": "multiple",
+      "hidden": true,
+      "group": "face"
+    },
+    {
+      "id": "eye-highlight",
+      "name": "瞳ハイライト",
+      "order": 30,
+      "selectionMode": "multiple",
+      "group": "face",
+      "hidden": false
+    },
+    {
+      "id": "sclera",
+      "name": "白目",
+      "order": 50,
+      "selectionMode": "single",
+      "group": "face",
+      "hidden": false
+    },
+    {
+      "id": "blush",
+      "name": "頬ブラシ",
+      "order": 55,
+      "selectionMode": "multiple",
+      "group": "face",
+      "hidden": false
+    },
+    {
+      "id": "ears",
+      "name": "耳",
+      "order": 5,
+      "selectionMode": "single",
+      "group": "face",
+      "hidden": false,
+      "colorGroup": "skin"
+    },
+    {
+      "id": "nose",
+      "name": "鼻",
+      "order": 60,
+      "selectionMode": "multiple",
+      "group": "face",
+      "hidden": false
+    },
+    {
+      "id": "mouth",
+      "name": "口",
+      "order": 70,
+      "selectionMode": "single",
+      "group": "face",
+      "hidden": false
+    },
+    {
+      "id": "backhair",
+      "name": "後ろ髪",
+      "order": 60,
+      "selectionMode": "single",
+      "group": "hair",
+      "hidden": false,
+      "colorGroup": "hair"
+    },
+    {
+      "id": "bangs",
+      "name": "前髪",
+      "order": 30,
+      "selectionMode": "single",
+      "group": "hair",
+      "hidden": false,
+      "colorGroup": "hair"
+    },
+    {
+      "id": "sidehair",
+      "name": "横髪",
+      "order": 40,
+      "selectionMode": "multiple",
+      "group": "hair",
+      "hidden": false,
+      "colorGroup": "hair"
+    },
+    {
+      "id": "basehair",
+      "name": "ベース髪",
+      "order": 50,
+      "selectionMode": "single",
+      "group": "hair",
+      "colorGroup": "hair",
+      "hidden": false
+    },
+    {
+      "id": "underwear",
+      "name": "下着",
+      "order": 180,
+      "selectionMode": "single",
+      "group": "cloches",
+      "hidden": true
+    },
+    {
+      "id": "ahoge",
+      "name": "アホ毛とつけ毛",
+      "order": 10,
+      "selectionMode": "multiple",
+      "group": "hair",
+      "hidden": false,
+      "colorGroup": "hair"
+    },
+    {
+      "id": "bottoms",
+      "name": "ボトムス",
+      "order": 200,
+      "selectionMode": "multiple",
+      "group": "cloches",
+      "hidden": false
+    },
+    {
+      "id": "socks",
+      "name": "ソックス",
+      "order": 170,
+      "selectionMode": "multiple",
+      "group": "cloches",
+      "hidden": false
+    },
+    {
+      "id": "tops1",
+      "name": "トップス1",
+      "order": 210,
+      "selectionMode": "single",
+      "group": "cloches",
+      "hidden": false,
+      "colorGroup": "shirts"
+    },
+    {
+      "id": "tops2",
+      "name": "トップス2",
+      "order": 250,
+      "selectionMode": "multiple",
+      "group": "cloches",
+      "hidden": false
+    },
+    {
+      "id": "shirts1-collar",
+      "name": "シャツ1-襟",
+      "order": 220,
+      "selectionMode": "single",
+      "hidden": true,
+      "group": "cloches",
+      "colorGroup": "shirts"
+    },
+    {
+      "id": "shirts1-sleeve",
+      "name": "シャツ1-袖",
+      "order": 221,
+      "selectionMode": "single",
+      "hidden": true,
+      "group": "cloches",
+      "colorGroup": "shirts"
+    },
+    {
+      "id": "outer",
+      "name": "アウター",
+      "order": 300,
+      "selectionMode": "single",
+      "group": "cloches",
+      "hidden": false
+    },
+    {
+      "id": "face-accessories",
+      "name": "顔アクセサリー",
+      "order": 70,
+      "selectionMode": "multiple",
+      "group": "accessories",
+      "hidden": false
+    },
+    {
+      "id": "head-accessories",
+      "name": "頭アクセサリー",
+      "order": 60,
+      "selectionMode": "single",
+      "group": "accessories",
+      "hidden": false
+    },
+    {
+      "id": "hair-highlight",
+      "name": "髪ハイライト",
+      "order": 20,
+      "selectionMode": "single",
+      "group": "hair",
+      "hidden": false
+    },
+    {
+      "id": "black-dress-collar",
+      "name": "黒ドレス襟",
+      "order": 230,
+      "selectionMode": "single",
+      "hidden": true,
+      "group": "cloches"
+    },
+    {
+      "id": "lower_eyelid",
+      "name": "下まぶた",
+      "order": 25,
+      "selectionMode": "single",
+      "group": "face",
+      "hidden": false,
+      "colorGroup": "skin"
+    },
+    {
+      "id": "eyelashes1-deco",
+      "name": "ツリ目1装飾",
+      "order": 20,
+      "selectionMode": "multiple",
+      "hidden": true,
+      "group": "face"
+    },
+    {
+      "id": "eyelashes2-deco",
+      "name": "普通目1装飾",
+      "order": 20,
+      "selectionMode": "multiple",
+      "hidden": true,
+      "group": "face"
+    },
+    {
+      "id": "eyelashes3-deco",
+      "name": "普通目2装飾",
+      "order": 20,
+      "selectionMode": "multiple",
+      "hidden": true,
+      "group": "face"
+    },
+    {
+      "id": "eyelashes4-deco",
+      "name": "普通目3装飾",
+      "order": 20,
+      "selectionMode": "multiple",
+      "hidden": true,
+      "group": "face"
+    },
+    {
+      "id": "eyelashes5-deco",
+      "name": "普通目4装飾",
+      "order": 20,
+      "selectionMode": "multiple",
+      "hidden": true,
+      "group": "face"
+    },
+    {
+      "id": "eyelashes6-deco",
+      "name": "ジト目1装飾",
+      "order": 20,
+      "selectionMode": "multiple",
+      "hidden": true,
+      "group": "face"
+    },
+    {
+      "id": "eyelashes7-deco",
+      "name": "ジト目2装飾",
+      "order": 20,
+      "selectionMode": "multiple",
+      "hidden": true,
+      "group": "face"
+    },
+    {
+      "id": "eyelashes8-deco",
+      "name": "ジト目3装飾",
+      "order": 20,
+      "selectionMode": "multiple",
+      "hidden": true,
+      "group": "face"
+    },
+    {
+      "id": "eyelashes9-deco",
+      "name": "普通目5装飾",
+      "order": 20,
+      "selectionMode": "multiple",
+      "hidden": true,
+      "group": "face"
+    },
+    {
+      "id": "eyelashes10-deco",
+      "name": "ジト目4装飾",
+      "order": 20,
+      "selectionMode": "multiple",
+      "hidden": true,
+      "group": "face"
+    },
+    {
+      "id": "eyelashes11-deco",
+      "name": "閉じ目1装飾",
+      "order": 20,
+      "selectionMode": "multiple",
+      "hidden": true,
+      "group": "face"
+    },
+    {
+      "id": "glasses1-deco",
+      "name": "眼鏡1装飾",
+      "order": 50,
+      "selectionMode": "single",
+      "hidden": true,
+      "group": "accessories"
+    },
+    {
+      "id": "glasses2-deco",
+      "name": "眼鏡2装飾",
+      "order": 50,
+      "selectionMode": "single",
+      "hidden": true,
+      "group": "accessories"
+    },
+    {
+      "id": "frame-deco1",
+      "name": "画面装飾1",
+      "order": 450,
+      "selectionMode": "multiple",
+      "group": "decoration",
+      "hidden": false
+    },
+    {
+      "id": "glasses3-deco",
+      "name": "眼鏡3装飾",
+      "order": 50,
+      "selectionMode": "single",
+      "hidden": true,
+      "group": "accessories"
+    },
+    {
+      "id": "bg-deco",
+      "name": "背景装飾",
+      "order": 1,
+      "selectionMode": "multiple",
+      "hidden": false,
+      "group": "decoration"
+    },
+    {
+      "id": "sidehair-ear",
+      "name": "横髪（耳後ろ）",
+      "order": 40,
+      "selectionMode": "single",
+      "group": "hair",
+      "hidden": false,
+      "colorGroup": "hair"
+    },
+    {
+      "id": "shirts1-collar-accessories",
+      "name": "シャツ1襟アクセサリー",
+      "order": 220,
+      "selectionMode": "single",
+      "hidden": true,
+      "group": "cloches"
+    },
+    {
+      "id": "black-dress-accessories",
+      "name": "黒ドレスアクセサリー",
+      "order": 230,
+      "selectionMode": "multiple",
+      "hidden": true,
+      "group": "cloches"
+    },
+    {
+      "id": "hairclip",
+      "name": "ヘアクリップ",
+      "order": 510,
+      "selectionMode": "multiple",
+      "hidden": false,
+      "group": "accessories"
+    },
+    {
+      "id": "headband-accessories",
+      "name": "カチューシャ飾り",
+      "order": 60,
+      "selectionMode": "multiple",
+      "hidden": true,
+      "group": "accessories"
+    }
+  ],
+  "categoryGroups": [
+    {
+      "id": "decoration",
+      "name": "画面装飾",
+      "order": 0,
+      "collapsed": false
+    },
+    {
+      "id": "basics",
+      "name": "基本",
+      "order": 1,
+      "collapsed": false
+    },
+    {
+      "id": "face",
+      "name": "顔",
+      "order": 2,
+      "collapsed": false
+    },
+    {
+      "id": "hair",
+      "name": "髪",
+      "order": 3,
+      "collapsed": false
+    },
+    {
+      "id": "cloches",
+      "name": "服",
+      "order": 4,
+      "collapsed": false
+    },
+    {
+      "id": "accessories",
+      "name": "アクセサリー",
+      "order": 5,
+      "collapsed": false
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head prefix="og: http://ogp.me/ns#">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>healthy charamaker — idoko.org 18+</title>
+  <meta name="description" content="100%health のキャラクター着せ替えメーカー。パーツを組み合わせてキャラを作り、JSON 保存・PNG 出力ができます。">
+  <meta name="author" content="yuinoid">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:url" content="https://idoko.org/18/charamake/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="idoko.org">
+  <meta property="og:title" content="healthy charamaker — idoko.org 18+">
+  <meta property="og:description" content="100%health のキャラクター着せ替えメーカー。パーツを組み合わせてキャラを作り、JSON 保存・PNG 出力ができます。">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://yuinoid.neocities.org/img/ogp.gif">
+  <link rel="canonical" href="https://idoko.org/18/charamake/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://yuinoid.neocities.org/img/ogp.gif">
+  <base href="/18/charamake/">
+  <link rel="icon" type="image/svg+xml" href="/18/site/favicon.svg">
+  <link rel="stylesheet" href="/18/site/1column.css">
+  <link rel="stylesheet" href="charamake.css">
+  <script src="/18/site/mouse.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "healthy charamaker",
+          "url": "https://idoko.org/18/charamake/",
+          "inLanguage": "ja",
+          "description": "100%health のキャラクター着せ替えメーカー。パーツを組み合わせてキャラを作り、JSON 保存・PNG 出力ができます。",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "Web browser",
+          "browserRequirements": "Requires JavaScript",
+          "author": { "@id": "https://yuinoid.neocities.org/#author" },
+          "isPartOf": { "@id": "https://idoko.org/18/#section" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://idoko.org/18/#section",
+          "name": "18+",
+          "url": "https://idoko.org/18/",
+          "isPartOf": { "@id": "https://idoko.org/#website" }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://idoko.org/#website",
+          "name": "idoko.org",
+          "url": "https://idoko.org/"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://yuinoid.neocities.org/#author",
+          "name": "yuinoid",
+          "alternateName": "いど子",
+          "url": "https://yuinoid.neocities.org/aboutme.html"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "idoko.org", "item": "https://idoko.org/" },
+            { "@type": "ListItem", "position": 2, "name": "18+", "item": "https://idoko.org/18/hub.html" },
+            { "@type": "ListItem", "position": 3, "name": "healthy charamaker", "item": "https://idoko.org/18/charamake/" }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+
+<body class="charamake-page">
+  <div id="wrapper">
+    <header id="header">
+      <div id="header-flex">
+        <nav id="back" aria-label="戻るナビゲーション">
+          <a id="backicon" href="/18/hub.html">&lt;</a>
+        </nav>
+        <nav id="address" class="addressbar" aria-label="パンくずナビゲーション">
+          <ol class="breadcrumb">
+            <li><a href="/">idoko.org</a></li>
+            <li><a href="/18/hub.html">18+</a></li>
+            <li aria-current="page"><a href="/18/charamake/">healthy charamaker</a></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div id="galleryspace">
+        <h1 class="title">healthy charamaker</h1>
+        <p class="charamake-lead">パーツを選んでキャラクターを組み立てます。キャラの保存・読込と PNG 出力ができます。</p>
+
+        <div id="charamake-app" aria-label="healthy charamaker" data-hide-custom-color="true">
+          <div id="charamake-toolbar" class="charamake-toolbar">
+            <div class="charamake-toolbar-actions">
+              <div class="secret-unlock-bar">
+                <input type="text" id="secretPasswordInput" class="secret-password-input"
+                  placeholder="シークレット" autocomplete="off" spellcheck="false" autocapitalize="off">
+                <button type="button" id="submitSecretBtn" class="btn btn-small">解放</button>
+                <span id="secretMessage" class="secret-message" aria-live="polite"></span>
+              </div>
+              <button type="button" id="loadDataBtn" class="btn charamake-hidden" tabindex="-1" hidden>JSONを再読込</button>
+              <div class="charamake-toolbar-file-actions" role="group" aria-label="キャラの読込・保存・出力">
+                <button type="button" id="loadCharacterBtn" class="btn">キャラ読込</button>
+                <button type="button" id="saveCharacterBtn" class="btn">キャラ保存</button>
+                <button type="button" id="exportPngBtn" class="btn">PNG出力</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="charamake-layout">
+            <section class="preview-section charamake-stage" aria-labelledby="charamake-preview-heading">
+              <h2 id="charamake-preview-heading" class="charamake-panel-heading">プレビュー</h2>
+              <div class="preview-canvas-wrapper">
+                <canvas id="previewCanvas" width="800" height="900"></canvas>
+              </div>
+              <div id="randomBar" class="random-bar" role="group" aria-label="ランダムと履歴">
+                <button type="button" id="randomAllBtn" class="btn random-all-btn">完全ランダム</button>
+                <div class="random-bar-history">
+                  <button type="button" id="undoBtn" class="btn btn-small" title="戻す（Ctrl+Z）" disabled>戻す</button>
+                  <button type="button" id="redoBtn" class="btn btn-small" title="やり直す（Ctrl+Y）" disabled>やり直す</button>
+                  <button type="button" id="resetInitialBtn" class="btn btn-small" title="パーツと固定を初回表示と同じ状態に戻す">初期</button>
+                </div>
+                <div class="random-bar-locks">
+                  <button type="button" id="lockSummary" class="random-lock-summary" disabled
+                    aria-label="固定はありません">固定0件</button>
+                </div>
+              </div>
+            </section>
+
+            <div class="charamake-workspace">
+              <div class="mobile-tabs" role="tablist" aria-label="着せ替えパネル">
+                <button type="button" class="tab-btn active" data-tab="categories" role="tab" aria-selected="true">カテゴリ</button>
+                <button type="button" class="tab-btn" data-tab="controls" role="tab" aria-selected="false">パーツ・色</button>
+              </div>
+
+              <div class="charamake-workspace-grid">
+                <aside class="charamake-panel charamake-panel--categories tab-content active-tab"
+                  data-tab-content="categories" aria-labelledby="charamake-categories-heading">
+                  <h2 id="charamake-categories-heading" class="charamake-panel-heading">カテゴリ</h2>
+                  <div id="categoryList" class="category-list"></div>
+                </aside>
+
+                <section class="control-section charamake-panel charamake-panel--controls tab-content active-tab"
+                  data-tab-content="controls" aria-labelledby="charamake-controls-heading">
+                  <div id="partsSelector" class="parts-selector-area">
+                    <div class="parts-selector-header">
+                      <h3 id="currentCategoryName">パーツを選択</h3>
+                      <button type="button" id="categoryRandomBtn" class="btn btn-small category-random-btn" hidden>ランダム</button>
+                    </div>
+                    <div id="partsGrid" class="parts-grid">
+                      <p class="placeholder">カテゴリを選択してください</p>
+                    </div>
+                  </div>
+
+                  <div id="colorSettings" class="color-settings-area part-settings-panel" style="display:none;">
+                    <h3>パーツ設定</h3>
+                    <h4 id="partSettingsDisplayHeading" class="part-settings-heading">表示</h4>
+                    <div id="partSettingsExtensions" class="part-settings-extensions" aria-live="polite"></div>
+                    <h4 id="partSettingsColorHeading" class="part-settings-heading">色</h4>
+                    <div id="colorPresetBlock" class="form-group">
+                      <label>色プリセット:</label>
+                      <div id="colorPresetSelector" class="color-preset-buttons"></div>
+                    </div>
+                    <div id="modifierCategoriesHost" class="modifier-categories-host" aria-live="polite"></div>
+                    <div id="advancedColorSettings" style="display:none;">
+                      <h4>拡張設定</h4>
+                      <div class="form-group">
+                        <label>ブレンドモード:</label>
+                        <select id="customBlendMode">
+                          <option value="multiply">multiply</option>
+                          <option value="screen">screen</option>
+                          <option value="overlay">overlay</option>
+                          <option value="darken">darken</option>
+                          <option value="lighten">lighten</option>
+                          <option value="color-dodge">color-dodge</option>
+                          <option value="color-burn">color-burn</option>
+                          <option value="hard-light">hard-light</option>
+                          <option value="soft-light">soft-light</option>
+                          <option value="difference">difference</option>
+                          <option value="exclusion">exclusion</option>
+                          <option value="hue">hue</option>
+                          <option value="saturation">saturation</option>
+                          <option value="color">color</option>
+                          <option value="luminosity">luminosity</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>カラー:</label>
+                        <input type="color" id="customColor" value="#000000">
+                      </div>
+                      <div class="form-group">
+                        <label>不透明度:</label>
+                        <input type="range" id="customOpacity" min="0" max="1" step="0.1" value="1">
+                        <span id="opacityValue">1.0</span>
+                      </div>
+                      <div class="form-group">
+                        <label>色相回転:</label>
+                        <input type="range" id="customHueShift" min="-180" max="180" step="1" value="0">
+                        <span id="hueShiftValue">0°</span>
+                      </div>
+                      <div class="form-group">
+                        <label>色相適用度:</label>
+                        <input type="range" id="customHueOpacity" min="0" max="1" step="0.1" value="0">
+                        <span id="hueOpacityValue">0.0</span>
+                      </div>
+                      <div class="form-group">
+                        <button type="button" id="applyCustomColorBtn" class="btn btn-small">適用</button>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div id="dependencyFeed" class="dependency-feed" aria-live="polite" aria-label="依存関係の変化"></div>
+            </div>
+          </div>
+        </div>
+        <details class="charamake-changelog" open>
+          <summary>更新履歴</summary>
+          <ul>
+            <li><time datetime="2026-11-26">2026-11-26</time>18+ 向けコンテンツとして idoko.org に移転（ホスティング先を Neocities から分離）</li>
+            <li><time datetime="2026-10-28">2026-10-28</time>サイトデザイン一部修正</li>
+            <li><time datetime="2026-10-27">2026-10-27</time>初版公開</li>
+          </ul>
+        </details>
+        <p class="charamake-feedback">リクエストやフィードバックは<a href="https://yuinoid.neocities.org/guestbook/">ゲストブック</a>へお願いします。</p>
+        <p class="charamake-license">generated images only <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license noopener" target="_blank">CC BY 4.0</a></p>
+      </div>
+    </main>
+
+    <footer id="main-footer">
+      <div id="footerhtml"></div>
+    </footer>
+  </div>
+
+  <input type="file" id="dataFileInput" accept=".json" class="charamake-hidden" hidden>
+  <input type="file" id="characterFileInput" accept=".json" class="charamake-hidden" hidden>
+
+  <script src="inner-groups.js"></script>
+  <script src="layer-resolve.js"></script>
+  <script src="secrets.js"></script>
+  <script src="dependencies.js"></script>
+  <script src="randomize.js"></script>
+  <script src="parts-order.js"></script>
+  <script src="game-colors.js"></script>
+  <script src="game-render.js"></script>
+  <script src="game-preload.js"></script>
+  <script src="game-random.js"></script>
+  <script src="game-io.js"></script>
+  <script src="game.js"></script>
+  <script src="/18/site/shell.js" defer></script>
+</body>
+
+</html>

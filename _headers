@@ -2,3 +2,6 @@
   Access-Control-Allow-Origin: *
   Access-Control-Allow-Methods: GET
   Content-Type: application/json
+
+/18/*
+  X-Robots-Tag: noindex, nofollow
